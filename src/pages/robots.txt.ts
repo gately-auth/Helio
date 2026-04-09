@@ -12,6 +12,7 @@ export const GET: APIRoute = async ({ request, url }) => {
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /_helio/
 
 # Sitemap
 Sitemap: ${baseUrl}/sitemap.xml

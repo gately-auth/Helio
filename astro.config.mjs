@@ -17,7 +17,7 @@ export default defineConfig({
     sessions: false
   }),
   build: {
-    assets: '_gately', // output /_gately/ instead of /_astro/ — cleaner and hides implementation
+    assets: '_helio',
   },
   integrations: [
     react(),
