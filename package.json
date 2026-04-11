@@ -1,7 +1,19 @@
 {
-  "name": "helpcenter",
+  "name": "helio",
   "type": "module",
   "version": "1.0.0",
+  "description": "Modern help center and documentation template built with Astro",
+  "keywords": ["astro", "documentation", "help-center", "docs", "knowledge-base", "support"],
+  "homepage": "https://github.com/yourusername/helio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/helio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/helio/issues"
+  },
+  "license": "MIT",
+  "author": "Your Name",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

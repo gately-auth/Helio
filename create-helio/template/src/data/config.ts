@@ -30,8 +30,8 @@ export const helpCenterConfig = {
     { label: 'Website', url: 'https://usegately.com' },
   ],
   show_primary_button: true,
-  primary_button_label: 'Get Started',
-  primary_button_url: '/article/quick-start',
+  primary_button_label: 'Get Template',
+  primary_button_url: 'https://kayodedcreative.lemonsqueezy.com/checkout/buy/2311f738-7bd3-40de-8924-0c6cdcb4d474',
 
   // SEO
   meta_title: 'Helio — Help Center & Documentation Template',

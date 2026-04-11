@@ -1,6 +1,6 @@
 {
   "name": "create-helio",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Create a new Helio help center and documentation site in seconds",
   "type": "module",
   "bin": {
@@ -8,7 +8,9 @@
   },
   "files": [
     "index.mjs",
-    "template"
+    "template",
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "helio",
@@ -18,13 +20,19 @@
     "template",
     "create",
     "docs",
-    "saas"
+    "saas",
+    "cloudflare",
+    "tailwind"
   ],
-  "author": "Gately <hello@usegately.com>",
+  "author": "Gately <hello@usegately.com> (https://usegately.com)",
+  "license": "MIT",
   "homepage": "https://usegately.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/usegately/create-helio"
+    "url": "https://github.com/usegately/create-helio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usegately/create-helio/issues"
   },
   "engines": {
     "node": ">=18.0.0"
