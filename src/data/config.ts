@@ -4,14 +4,14 @@
  */
 export const helpCenterConfig = {
   // Branding
-  portal_name: 'Helio',
-  primary_color: '#ea4e1e',
+  portal_name: 'Helio by Gately',
+  primary_color: '#FE551B',
   secondary_color: '#c43d10',
   welcome_title: 'How can we help you?',
   welcome_subtitle: 'Search our documentation or browse categories below.',
   theme_mode: 'auto' as 'light' | 'dark' | 'auto',
-  logo_url: '/Helio_logo.png' as string | null,
-  favicon_url: '/Helio_logo.png' as string | null,
+  logo_url: '/gately_logo_acent.svg' as string | null,
+  favicon_url: '/gately_logo_acent.svg' as string | null,
 
   // Layout
   show_search: true,
@@ -34,9 +34,9 @@ export const helpCenterConfig = {
   primary_button_url: 'https://kayodedcreative.lemonsqueezy.com/checkout/buy/2311f738-7bd3-40de-8924-0c6cdcb4d474',
 
   // SEO
-  meta_title: 'Helio — Help Center & Documentation Template',
+  meta_title: 'Helio by Gately — Help Center & Documentation Template',
   meta_description:
-    'Helio is a modern help center and documentation template built with Astro for startups, SaaS products, and developers who want a fast, clean, and professional support site.',
+    'Helio is a modern help center and documentation template built with Astro by Gately. Open source, fast, and beautiful documentation for startups, SaaS products, and developers.',
   og_image_url: null as string | null,
 
   // Misc

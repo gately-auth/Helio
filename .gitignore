@@ -11,3 +11,16 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Private CLI tool (not open source)
+create-helio/
+
+# Premium themes (not open source)
+themes/premium/
+src/themes/premium/
+
+# Local development
+.idea/
+*.swp
+*.swo
+*~

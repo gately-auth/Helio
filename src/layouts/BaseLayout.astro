@@ -452,6 +452,31 @@ const baseUrl = subPathDomain ? `${publicOrigin}${publicPathPrefix}` : (config.s
     
     <div class="flex flex-col min-h-screen">
       <slot />
+      
+      {/* Global Footer */}
+      <footer class="mt-auto border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <img src="/gately_logo_acent.svg" alt="Gately Logo" class="h-6 w-6" />
+              <span class="text-sm text-gray-600 dark:text-gray-400">
+                Helio by <a href="https://usegately.com" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white hover:underline">Gately</a>
+              </span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
+              <a href="https://github.com/yourusername/helio" target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">
+                GitHub
+              </a>
+              <a href="https://usegately.com/docs" target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">
+                Documentation
+              </a>
+              <span class="text-gray-400 dark:text-gray-600">
+                © {new Date().getFullYear()}
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
     
     {/* Custom body HTML from config */}

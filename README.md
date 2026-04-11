@@ -2,9 +2,11 @@
 
 <div align="center">
 
-![Helio Logo](public/Helio_logo.png)
+![Gately Logo](public/gately_logo_acent.svg)
 
 **Modern Help Center & Documentation Template**
+
+*Built by [Gately](https://usegately.com) (kayodecreative) and open sourced for the community*
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/yourusername/helio?style=social)](https://github.com/yourusername/helio)
@@ -51,6 +53,12 @@ Open [http://localhost:4321](http://localhost:4321) and start customizing!
 - Developer tools docs
 - Startup help centers
 - Internal wikis
+
+## 🌟 Origin Story
+
+Helio was originally built as the internal documentation platform for [Gately](https://usegately.com), a modern authentication and user management platform. After using it successfully for our own docs, we decided to open source it so the entire developer community could benefit from a fast, flexible, and beautiful documentation solution.
+
+Read more in [ABOUT.md](ABOUT.md).
 
 ---
 
