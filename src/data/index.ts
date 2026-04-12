@@ -18,11 +18,17 @@ import { guidesCategory } from './categories/guides';
 import { apiReferenceCategory } from './categories/api-reference';
 import { troubleshootingCategory } from './categories/troubleshooting';
 import { blogCategory } from './categories/blog';
+import { themesCategory } from './categories/themes';
+import { dataSourcesCategory } from './categories/data-sources';
+import { gatelyCategory } from './categories/gately';
 
 export const categories = [
   gettingStartedCategory,
   componentsCategory,
   guidesCategory,
+  dataSourcesCategory,
+  themesCategory,
+  gatelyCategory,
   apiReferenceCategory,
   troubleshootingCategory,
   blogCategory,
@@ -32,6 +38,7 @@ export const categories = [
 import { welcomeArticle } from './articles/getting-started/welcome';
 import { installationArticle } from './articles/getting-started/installation';
 import { quickStartArticle } from './articles/getting-started/quick-start';
+import { projectStructureArticle } from './articles/getting-started/project-structure';
 
 // ─── Articles: Template Components ───────────────────────────────────────────
 import { componentsOverviewArticle } from './articles/components/overview';
@@ -47,6 +54,9 @@ import { searchBlockArticle } from './articles/components/search-block';
 import { configurationArticle } from './articles/guides/configuration';
 import { themingArticle } from './articles/guides/theming';
 import { addingContentArticle } from './articles/guides/adding-content';
+import { deployingArticle } from './articles/guides/deploying';
+import { seoArticle } from './articles/guides/seo';
+import { searchArticle } from './articles/guides/search';
 
 // ─── Articles: API Reference ──────────────────────────────────────────────────
 import { apiIntroductionArticle } from './articles/api-reference/introduction';
@@ -55,6 +65,27 @@ import { apiAuthenticationArticle } from './articles/api-reference/authenticatio
 // ─── Articles: Troubleshooting ────────────────────────────────────────────────
 import { commonErrorsArticle } from './articles/troubleshooting/common-errors';
 import { performanceArticle } from './articles/troubleshooting/performance';
+import { buildErrorsArticle } from './articles/troubleshooting/build-errors';
+import { darkModeIssuesArticle } from './articles/troubleshooting/dark-mode-issues';
+
+// ─── Articles: Themes ─────────────────────────────────────────────────────────
+import { themesOverviewArticle } from './articles/themes/overview';
+import { customThemeArticle } from './articles/themes/custom-theme';
+import { darkModeArticle } from './articles/themes/dark-mode';
+import { sidebarStylesArticle } from './articles/themes/sidebar-styles';
+
+// ─── Articles: Data Sources ───────────────────────────────────────────────────
+import { dataSourcesOverviewArticle } from './articles/data-sources/overview';
+import { supabaseArticle } from './articles/data-sources/supabase';
+import { cloudflareD1Article } from './articles/data-sources/cloudflare-d1';
+import { restApiArticle } from './articles/data-sources/rest-api';
+import { localFilesArticle } from './articles/data-sources/local-files';
+
+// ─── Articles: Gately ─────────────────────────────────────────────────────────
+import { whatIsGatelyArticle } from './articles/gately/what-is-gately';
+import { hostedHelioArticle } from './articles/gately/hosted-helio';
+import { gatelyAuthArticle } from './articles/gately/gately-auth';
+import { openSourceVsHostedArticle } from './articles/gately/open-source-vs-hosted';
 
 // ─── Articles: Blog ───────────────────────────────────────────────────────────
 import { introducingHelioArticle } from './articles/blog/introducing-helio';
@@ -69,6 +100,7 @@ export const articles = [
   welcomeArticle,
   installationArticle,
   quickStartArticle,
+  projectStructureArticle,
   // Template Components
   componentsOverviewArticle,
   heroBlockArticle,
@@ -82,12 +114,33 @@ export const articles = [
   configurationArticle,
   themingArticle,
   addingContentArticle,
+  deployingArticle,
+  seoArticle,
+  searchArticle,
   // API Reference
   apiIntroductionArticle,
   apiAuthenticationArticle,
   // Troubleshooting
   commonErrorsArticle,
   performanceArticle,
+  buildErrorsArticle,
+  darkModeIssuesArticle,
+  // Themes
+  themesOverviewArticle,
+  customThemeArticle,
+  darkModeArticle,
+  sidebarStylesArticle,
+  // Data Sources
+  dataSourcesOverviewArticle,
+  supabaseArticle,
+  cloudflareD1Article,
+  restApiArticle,
+  localFilesArticle,
+  // Gately
+  whatIsGatelyArticle,
+  hostedHelioArticle,
+  gatelyAuthArticle,
+  openSourceVsHostedArticle,
   // Blog
   introducingHelioArticle,
   buildingDocsWithBlocksArticle,
