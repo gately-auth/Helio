@@ -24,3 +24,38 @@ src/themes/premium/
 *.swp
 *.swo
 *~
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor directories and files
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+wrangler.toml.local
+
+# Build artifacts
+dist/
+.output/
+.vercel/
+.netlify/
+
+# TypeScript
+*.tsbuildinfo
+
+# Package manager locks (keep package-lock.json, ignore others if not used)
+yarn.lock
+pnpm-lock.yaml
+
+# Stray files
+{

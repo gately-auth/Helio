@@ -82,7 +82,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ## Support
 
 - **Community Support** - GitHub Issues and Discussions (free)
-- **Documentation** - Comprehensive guides at [usegately.com/docs](https://usegately.com/docs)
+- **Documentation** - Comprehensive guides at [helio.usegately.com/docs](https://helio.usegately.com/docs)
 - **Premium Support** - Priority support for hosted customers
 
 ## License

@@ -10,7 +10,7 @@ Built by [Gately](https://usegately.com) · Open sourced for the community
 [![GitHub Stars](https://img.shields.io/github/stars/kayodeDcreative/Helio-by-Gately?style=social)](https://github.com/kayodeDcreative/Helio-by-Gately)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Demo](https://helio-demo.pages.dev) · [Documentation](https://usegately.com/docs) · [Report Bug](https://github.com/kayodeDcreative/Helio-by-Gately/issues) · [Request Feature](https://github.com/kayodeDcreative/Helio-by-Gately/issues)
+[Website](https://helio.usegately.com) · [Demo](https://helio.usegately.com) · [Documentation](https://helio.usegately.com/docs) · [Report Bug](https://github.com/kayodeDcreative/Helio-by-Gately/issues) · [Sponsor](https://helio.usegately.com/pricing)
 
 </div>
 
@@ -406,6 +406,8 @@ See [LICENSE](LICENSE) for the full license text and additional branding terms.
 
 ## Support
 
-- [Documentation](https://usegately.com/docs)
+- [Website](https://helio.usegately.com)
+- [Documentation](https://helio.usegately.com/docs)
 - [GitHub Discussions](https://github.com/kayodeDcreative/Helio-by-Gately/discussions)
 - [Issue Tracker](https://github.com/kayodeDcreative/Helio-by-Gately/issues)
+- [Sponsor this project](https://helio.usegately.com/pricing)

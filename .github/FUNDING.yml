@@ -1,7 +1,5 @@
-# Funding options for Helio
+# Funding options for Helio by Gately
+# This enables the Sponsor button on the GitHub repository
 
-github: [kayodeDcreative] # Replace with your GitHub username
-# patreon: kayodeDcreative
-# open_collective: helio
-# ko_fi: kayodeDcreative
-# custom: ['https://usegately.com/pricing', 'https://buymeacoffee.com/kayodeDcreative']
+github: [kayodeDcreative]
+custom: ['https://helio.usegately.com/pricing']

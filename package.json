@@ -2,9 +2,9 @@
   "name": "helio",
   "type": "module",
   "version": "1.0.0",
-  "description": "Modern help center and documentation template built with Astro by Gately",
-  "keywords": ["astro", "documentation", "help-center", "docs", "knowledge-base", "support", "gately", "helio"],
-  "homepage": "https://github.com/kayodeDcreative/Helio-by-Gately#readme",
+  "description": "Open source help center and documentation template built with Astro. Fast, customizable, and edge-ready. By Gately.",
+  "keywords": ["astro", "documentation", "help-center", "docs", "knowledge-base", "support", "gately", "helio", "template", "cloudflare"],
+  "homepage": "https://helio.usegately.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kayodeDcreative/Helio-by-Gately.git"
