@@ -2,13 +2,11 @@
 
 <div align="center">
 
-![Gately Logo](public/gately_logo_acent.svg)
+**Help Center & Documentation Template**
 
-**Modern Help Center & Documentation Template**
+Built by [Gately](https://usegately.com) · Open sourced for the community
 
-*Built by [Gately](https://usegately.com) (kayodecreative) and open sourced for the community*
-
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![AGPL License](https://img.shields.io/badge/license-AGPL%20v3-blue.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/kayodeDcreative/Helio-by-Gately?style=social)](https://github.com/kayodeDcreative/Helio-by-Gately)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -18,11 +16,13 @@
 
 ---
 
-Helio is a modern, fast, and fully customizable help center template for startups, SaaS products, and developer tools. Get a professional support site — like Stripe, Vercel, or Notion docs — without the complexity of a CMS or third-party platform.
+Helio is a fast, fully customizable help center and documentation template for startups, SaaS products, and developer tools. Built with Astro, React, and Tailwind CSS — deploy to Cloudflare Pages in a single command.
 
-Built with Astro, React, Tailwind CSS, and ready to deploy to Cloudflare Pages.
+Originally built as the internal documentation platform for [Gately](https://usegately.com), then open sourced for the community. Read more in [ABOUT.md](ABOUT.md).
 
-## ⚡ Quick Start
+---
+
+## Quick Start
 
 ```bash
 npm create helio@latest my-docs
@@ -30,65 +30,33 @@ cd my-docs
 npm run dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321) and start customizing!
+Open [http://localhost:4321](http://localhost:4321) and start customizing.
 
-## ✨ Why Helio?
+Or clone directly:
 
-- **🚀 Fast** - Built on Astro for lightning-fast page loads
-- **📝 File-based** - No database required, content lives in TypeScript files
-- **🎨 Customizable** - 9 built-in themes, easy to extend
-- **🔍 Search** - Full-text client-side search (Cmd+K)
-- **🤖 AI Ready** - Built-in AI chat panel for content assistance
-- **📱 Responsive** - Mobile-first design with drawer navigation
-- **🌙 Dark Mode** - System-aware with manual toggle
-- **♿ Accessible** - Built with Radix UI primitives
-- **🎯 SEO Optimized** - Sitemap, Open Graph, JSON-LD out of the box
-- **☁️ Edge Ready** - Deploy to Cloudflare Pages in one command
-
-## 🎯 Perfect For
-
-- SaaS product documentation
-- API references
-- Knowledge bases
-- Developer tools docs
-- Startup help centers
-- Internal wikis
-
-## 🌟 Origin Story
-
-Helio was originally built as the internal documentation platform for [Gately](https://usegately.com), a modern authentication and user management platform. After using it successfully for our own docs, we decided to open source it so the entire developer community could benefit from a fast, flexible, and beautiful documentation solution.
-
-Read more in [ABOUT.md](ABOUT.md).
+```bash
+git clone https://github.com/kayodeDcreative/Helio-by-Gately.git
+cd Helio-by-Gately
+npm install
+npm run dev
+```
 
 ---
 
 ## Features
 
-- Local file-based content — no database or API required out of the box
-- Full-text client-side search (Cmd+K / Ctrl+K)
-- Ask AI panel — local keyword search, no API key needed
-- Dark mode — system-aware with manual toggle, flash-free
-- Folder navigation — group categories into top-level sections (Docs, API Reference, Blog)
-- 9 sidebar styles — default, minimal, compact, cards, modern, floating, bordered, gradient, accordion
-- Rich content blocks — callout, tabs, code group, steps, cards, accordion, expandable, param/response fields
-- Responsive — mobile drawer navigation, consistent padding across breakpoints
-- SEO — canonical URLs, Open Graph, Twitter cards, JSON-LD structured data, sitemap.xml, robots.txt
-- Fonts — Onest (body) + Geist Mono (headings + code), loaded locally and from Google Fonts
-- Copy as Markdown — one-click copy of any article
-- Deploy to Cloudflare Pages in one command
-
----
-
-## Quick Start
-
-```bash
-git clone https://github.com/your-org/helio.git
-cd helio
-npm install
-npm run dev
-```
-
-Open [http://localhost:4321](http://localhost:4321).
+- **File-based content** — No database or CMS required. Content lives in TypeScript files.
+- **Full-text search** — Client-side search with Cmd+K / Ctrl+K shortcut.
+- **AI chat panel** — Local keyword search, no API key needed.
+- **Dark mode** — System-aware with manual toggle, flash-free on navigation.
+- **Folder navigation** — Group categories into top-level sections (Docs, API Reference, Blog).
+- **9 sidebar styles** — default, minimal, compact, cards, modern, floating, bordered, gradient, accordion.
+- **Rich content blocks** — Callouts, tabs, code groups, steps, cards, accordions, param/response fields, and more.
+- **Responsive** — Mobile drawer navigation, consistent layout across breakpoints.
+- **SEO** — Canonical URLs, Open Graph, Twitter cards, JSON-LD structured data, sitemap.xml, robots.txt.
+- **Custom fonts** — Onest (body) + Geist Mono (headings + code).
+- **Copy as Markdown** — One-click copy of any article.
+- **Edge ready** — Deploys to Cloudflare Pages in one command.
 
 ---
 
@@ -97,28 +65,26 @@ Open [http://localhost:4321](http://localhost:4321).
 ```
 src/
   data/
-    index.ts          # central registry — import all content here
-    config.ts         # branding, fonts, colors, SEO
-    faqs.ts           # home page FAQ accordion
-    blocks.ts         # block builder helpers (callout, tabs, steps, etc.)
-    folders.ts        # top-level nav sections (Docs, API Reference, Blog)
-    categories/       # one .ts file per category
-    articles/         # one folder per category, one .ts file per article
+    index.ts          # Central registry — import all content here
+    config.ts         # Branding, fonts, colors, SEO
+    faqs.ts           # Home page FAQ accordion
+    blocks.ts         # Block builder helpers
+    folders.ts        # Top-level nav sections
+    categories/       # One .ts file per category
+    articles/         # One folder per category, one .ts file per article
   components/         # React UI components
   pages/              # Astro SSR pages
   lib/
-    localData.ts      # data layer — swap this to use a CMS or database
+    localData.ts      # Data layer — swap this to connect a CMS or database
   hooks/
-    useFolderSync.ts  # cross-component folder state sync
+    useFolderSync.ts  # Cross-component folder state sync
   styles/
     globals.css       # Tailwind base + font declarations
 ```
 
 ---
 
-## Managing Content
-
-### Configuration
+## Configuration
 
 All branding and portal settings live in `src/data/config.ts`:
 
@@ -131,8 +97,8 @@ export const helpCenterConfig = {
   theme_mode: 'auto',          // 'light' | 'dark' | 'auto'
   heading_font: 'Geist Mono',
   body_font: 'Onest',
-  sidebar_style: 'default',    // see Sidebar Styles below
-  logo_url: '/Helio_logo.png',
+  sidebar_style: 'default',
+  logo_url: '/your-logo.png',
   show_search: true,
   show_primary_button: true,
   primary_button_label: 'Get Started',
@@ -140,12 +106,16 @@ export const helpCenterConfig = {
   header_links: [
     { label: 'Home', url: '/' },
     { label: 'GitHub', url: 'https://github.com' },
-    { label: 'Website', url: 'https://usegately.com' },
+    { label: 'Website', url: 'https://your-site.com' },
   ],
-  meta_title: 'Helio — Help Center',
-  meta_description: 'Fast, clean documentation template built with Astro.',
+  meta_title: 'Your Product — Help Center',
+  meta_description: 'Documentation and support for Your Product.',
 };
 ```
+
+---
+
+## Managing Content
 
 ### Adding a folder
 
@@ -155,7 +125,6 @@ Folders appear in the secondary nav bar under the header. Edit `src/data/folders
 export const folders = [
   { id: 'docs', name: 'Docs', slug: 'docs', icon: 'hugeicons:book-open-01', is_default: true, display_order: 1 },
   { id: 'api',  name: 'API Reference', slug: 'api-reference', icon: 'hugeicons:code', is_default: false, display_order: 2 },
-  { id: 'blog', name: 'Blog', slug: 'blog', icon: 'hugeicons:quill-write-01', is_default: false, display_order: 3 },
 ];
 ```
 
@@ -170,7 +139,7 @@ export const myCategoryCategory = {
   description: 'What this category covers.',
   icon: 'hugeicons:star',
   display_order: 5,
-  folder_id: 'docs',   // must match a folder id
+  folder_id: 'docs',
   parent_category_id: null,
 };
 ```
@@ -253,9 +222,9 @@ Set `sidebar_style` in `config.ts` to one of:
 
 ---
 
-## Switching to a CMS or Database
+## Connecting a CMS or Database
 
-The entire data layer is in `src/lib/localData.ts`. It exports these functions:
+The entire data layer lives in `src/lib/localData.ts` and exports these functions:
 
 ```ts
 getArticles()
@@ -267,24 +236,19 @@ getArticleBySlug(projectId, slug)
 getOpenApiSpec()
 ```
 
-To switch to any data source, replace the implementations in `localData.ts`. The pages and components don't change — they only call these functions.
+To switch data sources, replace the implementations in `localData.ts`. Pages and components remain unchanged.
 
-### Option 1 — Supabase
-
-Install the client:
+### Supabase
 
 ```bash
 npm install @supabase/supabase-js
 ```
 
-Create a `.env` file:
-
 ```bash
+# .env
 PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
-
-Replace `localData.ts`:
 
 ```ts
 import { createClient } from '@supabase/supabase-js';
@@ -302,55 +266,9 @@ export async function getArticles() {
     .order('display_order');
   return data ?? [];
 }
-
-export async function getCategories() {
-  const { data } = await supabase
-    .from('categories')
-    .select('*')
-    .order('display_order');
-  return data ?? [];
-}
-
-export async function getHelpCenterConfig() {
-  const { data } = await supabase
-    .from('config')
-    .select('*')
-    .single();
-  return data;
-}
-
-export async function getFaqs() {
-  const { data } = await supabase
-    .from('faqs')
-    .select('*')
-    .eq('is_published', true);
-  return data ?? [];
-}
-
-export async function getFolders() {
-  const { data } = await supabase
-    .from('folders')
-    .select('*')
-    .order('display_order');
-  return data ?? [];
-}
-
-export async function getArticleBySlug(_projectId: string, slug: string) {
-  const { data } = await supabase
-    .from('articles')
-    .select('*')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single();
-  return data ?? null;
-}
-
-export async function getOpenApiSpec() {
-  return null;
-}
 ```
 
-Suggested Supabase table schemas:
+Suggested table schema:
 
 ```sql
 create table articles (
@@ -383,509 +301,111 @@ create table folders (
   name text not null,
   slug text unique not null,
   icon text,
-  description text,
   is_default boolean default false,
   display_order int default 0
 );
-
-create table faqs (
-  id text primary key,
-  question text not null,
-  answer text not null,
-  is_published boolean default true
-);
 ```
 
-### Option 2 — Cloudflare D1
-
-D1 is Cloudflare's serverless SQLite database. It runs at the edge alongside your Pages deployment.
-
-Create a D1 database:
+### Cloudflare D1
 
 ```bash
 npx wrangler d1 create helio-db
 ```
 
-Add it to `wrangler.toml`:
-
 ```toml
+# wrangler.toml
 [[d1_databases]]
 binding = "DB"
 database_name = "helio-db"
 database_id = "your-database-id"
 ```
 
-Update `astro.config.mjs` to expose the D1 binding:
-
-```js
-import cloudflare from '@astrojs/cloudflare';
-
-export default defineConfig({
-  adapter: cloudflare({ mode: 'directory' }),
-});
-```
-
-Access D1 in your Astro pages via `Astro.locals.runtime.env.DB`, then pass it into your data functions. Replace `localData.ts`:
-
 ```ts
 // localData.ts — D1 version
-// Call these with the D1 binding from Astro.locals.runtime.env.DB
-
 export async function getArticles(db: D1Database) {
   const { results } = await db
     .prepare('SELECT * FROM articles WHERE is_published = 1 ORDER BY display_order')
     .all();
   return results;
 }
-
-export async function getCategories(db: D1Database) {
-  const { results } = await db
-    .prepare('SELECT * FROM categories ORDER BY display_order')
-    .all();
-  return results;
-}
-
-export async function getFolders(db: D1Database) {
-  const { results } = await db
-    .prepare('SELECT * FROM folders ORDER BY display_order')
-    .all();
-  return results;
-}
-
-export async function getHelpCenterConfig(db: D1Database) {
-  return db.prepare('SELECT * FROM config LIMIT 1').first();
-}
-
-export async function getFaqs(db: D1Database) {
-  const { results } = await db
-    .prepare('SELECT * FROM faqs WHERE is_published = 1')
-    .all();
-  return results;
-}
-
-export async function getArticleBySlug(db: D1Database, slug: string) {
-  return db
-    .prepare('SELECT * FROM articles WHERE slug = ? AND is_published = 1')
-    .bind(slug)
-    .first();
-}
-
-export async function getOpenApiSpec() {
-  return null;
-}
 ```
 
-In your Astro pages, pass the binding:
-
-```ts
-// src/pages/index.astro
-const db = Astro.locals.runtime.env.DB;
-const [articles, categories, config, faqs, folders] = await Promise.all([
-  getArticles(db),
-  getCategories(db),
-  getHelpCenterConfig(db),
-  getFaqs(db),
-  getFolders(db),
-]);
-```
-
-Create the D1 schema:
-
-```bash
-npx wrangler d1 execute helio-db --file=./SCHEMA.sql
-```
-
-```sql
--- SCHEMA.sql
-CREATE TABLE IF NOT EXISTS articles (
-  id TEXT PRIMARY KEY,
-  title TEXT NOT NULL,
-  slug TEXT UNIQUE NOT NULL,
-  content TEXT,
-  excerpt TEXT,
-  category_id TEXT,
-  is_published INTEGER DEFAULT 1,
-  display_order INTEGER DEFAULT 0,
-  sidebar_title TEXT,
-  icon TEXT,
-  created_at TEXT DEFAULT (datetime('now')),
-  updated_at TEXT DEFAULT (datetime('now'))
-);
-
-CREATE TABLE IF NOT EXISTS categories (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  description TEXT,
-  icon TEXT,
-  display_order INTEGER DEFAULT 0,
-  folder_id TEXT,
-  parent_category_id TEXT
-);
-
-CREATE TABLE IF NOT EXISTS folders (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  slug TEXT UNIQUE NOT NULL,
-  icon TEXT,
-  description TEXT,
-  is_default INTEGER DEFAULT 0,
-  display_order INTEGER DEFAULT 0
-);
-
-CREATE TABLE IF NOT EXISTS faqs (
-  id TEXT PRIMARY KEY,
-  question TEXT NOT NULL,
-  answer TEXT NOT NULL,
-  is_published INTEGER DEFAULT 1
-);
-```
+Access the binding in Astro pages via `Astro.locals.runtime.env.DB`.
 
 ---
 
-## Deploy
+## Deployment
+
+### Cloudflare Pages
 
 ```bash
 npm run build
 npm run deploy
 ```
 
-Or connect your GitHub repo to Cloudflare Pages:
+Or connect your GitHub repo to Cloudflare Pages with these settings:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node version: `18`
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | `18` |
 
-No environment variables are required for local data mode.
+### Other Platforms
+
+Helio works on any platform that supports Astro: Vercel, Netlify, AWS Amplify, Railway, Render.
 
 ---
 
 ## Tech Stack
 
-- [Astro 5](https://astro.build) — SSR framework, edge-ready
-- [React 18](https://react.dev) — interactive components
-- [Tailwind CSS 3](https://tailwindcss.com) — utility-first styling
-- [BlockNote](https://www.blocknotejs.org) — rich content viewer with custom block specs
-- [Radix UI](https://www.radix-ui.com) — accessible primitives
-- [Cloudflare Pages](https://pages.cloudflare.com) — hosting and edge rendering
-
-
-
-
-## 📦 What's Included
-
-### Core Features
-
-- **Local file-based content** — No database or API required out of the box
-- **Full-text search** — Client-side search with Cmd+K / Ctrl+K
-- **AI chat panel** — Local keyword search, no API key needed
-- **Dark mode** — System-aware with manual toggle, flash-free
-- **Folder navigation** — Group categories into sections (Docs, API Reference, Blog)
-- **9 sidebar styles** — Choose from default, minimal, compact, cards, modern, floating, bordered, gradient, accordion
-- **Rich content blocks** — Callout, tabs, code group, steps, cards, accordion, expandable, param/response fields
-- **Responsive design** — Mobile drawer navigation, consistent padding
-- **SEO optimized** — Canonical URLs, Open Graph, Twitter cards, JSON-LD, sitemap.xml, robots.txt
-- **Custom fonts** — Onest (body) + Geist Mono (headings + code)
-- **Copy as Markdown** — One-click copy of any article
-- **Deploy ready** — Cloudflare Pages deployment in one command
-
-### Content Blocks
-
-Build rich documentation with these blocks:
-
-- Headings (h2, h3) with auto-generated table of contents
-- Paragraphs and lists (bullet, numbered)
-- Callouts (info, tips, warning, error, success, check, note)
-- Code blocks with syntax highlighting
-- Multi-tab code groups
-- Numbered steps with connecting lines
-- Tabbed panels
-- Accordions and expandables
-- Cards and card grids
-- API parameter/response fields
-- Checklists, quotes, dividers
+| Package | Purpose |
+|---|---|
+| [Astro 5](https://astro.build) | SSR framework, edge-ready |
+| [React 18](https://react.dev) | Interactive components |
+| [Tailwind CSS 3](https://tailwindcss.com) | Utility-first styling |
+| [BlockNote](https://www.blocknotejs.org) | Rich content viewer |
+| [Radix UI](https://www.radix-ui.com) | Accessible UI primitives |
+| [Cloudflare Pages](https://pages.cloudflare.com) | Hosting and edge rendering |
 
 ---
 
-## 🚀 Getting Started
+## Contributing
 
-### Prerequisites
-
-- Node.js 18 or higher
-- npm, pnpm, or yarn
-
-### Installation
-
-**Option 1: Use the CLI (Recommended)**
-
-```bash
-npm create helio@latest my-docs
-cd my-docs
-npm install
-npm run dev
-```
-
-**Option 2: Clone the repository**
-
-```bash
-git clone https://github.com/kayodeDcreative/Helio-by-Gately.git
-cd helio
-npm install
-npm run dev
-```
-
-Open [http://localhost:4321](http://localhost:4321) to see your site.
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 
 ---
 
-## 📚 Documentation
+## License
 
-### Project Structure
+This project is licensed under the **GNU Affero General Public License v3 (AGPL-3.0)**.
 
-```
-src/
-  data/
-    index.ts          # Central registry — import all content here
-    config.ts         # Branding, fonts, colors, SEO
-    faqs.ts           # Home page FAQ accordion
-    blocks.ts         # Block builder helpers
-    folders.ts        # Top-level nav sections
-    categories/       # One .ts file per category
-    articles/         # One folder per category, one .ts file per article
-  components/         # React UI components
-  pages/              # Astro SSR pages
-  lib/
-    localData.ts      # Data layer — swap this to use a CMS
-  hooks/
-    useFolderSync.ts  # Cross-component folder state sync
-  styles/
-    globals.css       # Tailwind base + font declarations
-```
+The AGPL requires that if you run a modified version of Helio as a network service (e.g. a hosted SaaS product), you must make your modifications available under the same license.
 
-### Configuration
+### What you can do
 
-Edit `src/data/config.ts` to customize your help center:
+- Use Helio for personal and commercial projects
+- Modify the source code
+- Self-host and deploy your own instance
+- Distribute copies of the software
 
-```ts
-export const helpCenterConfig = {
-  portal_name: 'Helio',
-  primary_color: '#ea4e1e',
-  welcome_title: 'How can we help you?',
-  welcome_subtitle: 'Search our docs or browse categories below.',
-  theme_mode: 'auto',          // 'light' | 'dark' | 'auto'
-  heading_font: 'Geist Mono',
-  body_font: 'Onest',
-  sidebar_style: 'default',
-  logo_url: '/Helio_logo.png',
-  show_search: true,
-  // ... more options
-};
-```
+### What you cannot do
 
-### Adding Content
+- Sublicense or relicense the software under different terms
+- Run a hosted/SaaS version based on Helio without open sourcing your modifications
+- Use the **Gately name, logo, or branding** in your product, domain, or marketing materials
+- Imply official affiliation with or endorsement by Gately
 
-**1. Add a folder** (top-level navigation)
+### Branding
 
-Edit `src/data/folders.ts`:
+The Gately name and logo are trademarks of Gately (kayodecreative) and are **not covered by the AGPL license**. If you fork or redistribute this project you must remove all Gately branding from the UI and codebase before distribution. You may retain the attribution line "Based on Helio by Gately (https://usegately.com)".
 
-```ts
-export const folders = [
-  { 
-    id: 'docs', 
-    name: 'Docs', 
-    slug: 'docs', 
-    icon: 'hugeicons:book-open-01', 
-    is_default: true, 
-    display_order: 1 
-  },
-];
-```
-
-**2. Add a category**
-
-Create `src/data/categories/my-category.ts`:
-
-```ts
-export const myCategoryCategory = {
-  id: 'my-category',
-  name: 'My Category',
-  description: 'What this category covers.',
-  icon: 'hugeicons:star',
-  display_order: 5,
-  folder_id: 'docs',
-  parent_category_id: null,
-};
-```
-
-Register in `src/data/index.ts`:
-
-```ts
-import { myCategoryCategory } from './categories/my-category';
-export const categories = [...existingCategories, myCategoryCategory];
-```
-
-**3. Add an article**
-
-Create `src/data/articles/my-category/my-article.ts`:
-
-```ts
-import { bn, h2, p, callout, codeBlock } from '../../blocks';
-
-export const myArticle = {
-  id: 'my-article',
-  title: 'My Article',
-  slug: 'my-article',
-  excerpt: 'Short description for search and SEO.',
-  category_id: 'my-category',
-  is_published: true,
-  display_order: 1,
-  content: bn([
-    h2('Getting Started'),
-    p('Your content here.'),
-    callout('info', 'This is an info callout.'),
-    codeBlock('npm install helio', 'bash'),
-  ]),
-};
-```
-
-Register in `src/data/index.ts`:
-
-```ts
-import { myArticle } from './articles/my-category/my-article';
-export const articles = [...existingArticles, myArticle];
-```
-
-### Themes
-
-Helio includes 9 built-in sidebar styles. See [THEMES.md](THEMES.md) for details.
-
-Premium themes are available for hosted customers. [Learn more →](https://usegately.com/themes)
+See [LICENSE](LICENSE) for the full license text and additional branding terms.
 
 ---
 
-## 🗄️ Using a CMS or Database
+## Support
 
-The entire data layer is in `src/lib/localData.ts`. To switch to any data source, replace the implementations in that file.
-
-### Supported Backends
-
-- **Supabase** - PostgreSQL database
-- **Cloudflare D1** - Edge SQLite database
-- **Any REST API** - Fetch from your backend
-- **Any CMS** - Contentful, Sanity, Strapi, etc.
-
-See the [full README](README.md) for detailed integration guides.
-
----
-
-## 🚢 Deployment
-
-### Cloudflare Pages (Recommended)
-
-```bash
-npm run build
-npm run deploy
-```
-
-Or connect your GitHub repo to Cloudflare Pages:
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node version: `18`
-
-### Other Platforms
-
-Helio works on any platform that supports Astro:
-- Vercel
-- Netlify
-- AWS Amplify
-- Railway
-- Render
-
----
-
-## 🛠️ Tech Stack
-
-- [Astro 5](https://astro.build) — SSR framework, edge-ready
-- [React 18](https://react.dev) — Interactive components
-- [Tailwind CSS 3](https://tailwindcss.com) — Utility-first styling
-- [BlockNote](https://www.blocknotejs.org) — Rich content viewer
-- [Radix UI](https://www.radix-ui.com) — Accessible primitives
-- [Cloudflare Pages](https://pages.cloudflare.com) — Hosting
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-### Ways to Contribute
-
-- 🐛 Report bugs
-- 💡 Suggest features
-- 📝 Improve documentation
-- 🎨 Create themes
-- 🔧 Submit pull requests
-
----
-
-## 💰 Commercial Use & Premium Features
-
-Helio is **MIT licensed** and free for commercial use. You can:
-- Use it for client projects
-- Build SaaS products with it
-- Modify and redistribute it
-- Keep your modifications private
-
-### Premium Offerings
-
-While the core is free, we offer premium features for teams:
-
-**Hosted Helio** (Coming Soon)
-- Managed hosting on global edge network
-- Premium themes and templates
-- Advanced analytics
-- Custom domain with SSL
-- Priority support
-- Team collaboration features
-
-[Learn more about Helio hosted →](https://usegately.com/pricing)
-
----
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
-Copyright (c) 2026 Helio by Gately (kayodecreative)
-
-Free for personal and commercial use. Attribution appreciated but not required.
-
-Third-party licenses: See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
-
----
-
-## 🙏 Acknowledgments
-
-Built with amazing open source tools:
-- Astro team for the incredible framework
-- Radix UI for accessible components
-- Tailwind Labs for Tailwind CSS
-- The entire open source community
-
----
-
-## 📞 Support & Community
-
-- 📖 [Documentation](https://usegately.com/docs)
-- 💬 [GitHub Discussions](https://github.com/kayodeDcreative/Helio-by-Gately/discussions)
-- 🐛 [Issue Tracker](https://github.com/kayodeDcreative/Helio-by-Gately/issues)
-- 🐦 [Twitter](https://twitter.com/kayodecreative)
-
----
-
-<div align="center">
-
-**[⭐ Star us on GitHub](https://github.com/kayodeDcreative/Helio-by-Gately)** — it helps!
-
-Made with ❤️ by the Helio team
-
-</div>
+- [Documentation](https://usegately.com/docs)
+- [GitHub Discussions](https://github.com/kayodeDcreative/Helio-by-Gately/discussions)
+- [Issue Tracker](https://github.com/kayodeDcreative/Helio-by-Gately/issues)

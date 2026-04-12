@@ -1,21 +1,363 @@
-MIT License
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
 
 Copyright (c) 2026 Helio by Gately (kayodecreative)
+All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+The full text of the GNU Affero General Public License v3 is available at:
+https://www.gnu.org/licenses/agpl-3.0.txt
+
+===============================================================================
+
+ADDITIONAL TERMS AND CONDITIONS
+
+Pursuant to Section 7 of the GNU Affero General Public License v3, the
+following additional terms apply to this software and any derivative works.
+These terms supplement — and do not replace — the rights and obligations
+established by the AGPL v3.
+
+By using, copying, modifying, distributing, or deploying this software,
+you agree to be bound by both the GNU Affero General Public License v3
+and the additional terms set out below.
+
+===============================================================================
+
+SECTION A — DEFINITIONS
+
+For the purposes of these additional terms, the following definitions apply:
+
+  "The Software" refers to Helio, the help center and documentation template
+  originally authored by kayodecreative and published at
+  https://github.com/kayodeDcreative/Helio-by-Gately.
+
+  "Gately" refers to the brand, product, company, and associated intellectual
+  property owned and operated by kayodecreative, accessible at
+  https://usegately.com.
+
+  "Gately Marks" refers collectively to the name "Gately", the Gately logo
+  (including the orange square icon with the stylised G mark), any Gately
+  wordmarks, slogans, trade dress, colour schemes specifically associated with
+  Gately branding, and any other trademarks or service marks owned by Gately
+  or kayodecreative, whether registered or unregistered.
+
+  "Helio Marks" refers to the name "Helio" and any associated logos or
+  wordmarks used to identify this software project.
+
+  "Derivative Work" means any work that is based on or derived from the
+  Software, including but not limited to forks, modifications, translations,
+  adaptations, or works that incorporate a substantial portion of the Software.
+
+  "Network Service" means any deployment of the Software or a Derivative Work
+  that is made accessible to users over a network, including but not limited
+  to web applications, SaaS platforms, hosted documentation services, and
+  API-driven services.
+
+  "You" or "Licensee" refers to any individual or legal entity exercising
+  rights under this license.
+
+===============================================================================
+
+SECTION B — NETWORK USE AND SOURCE CODE DISCLOSURE
+
+1. AGPL NETWORK COPYLEFT OBLIGATION
+
+   In addition to the conditions of the AGPL v3, if you operate a Network
+   Service using the Software or any Derivative Work, you must make the
+   complete corresponding source code of that deployment available to all
+   users of the Network Service. This obligation applies regardless of
+   whether you have modified the Software.
+
+2. SOURCE CODE AVAILABILITY
+
+   The source code made available under Section B(1) must:
+
+   a) Be the complete, corresponding source code for the version of the
+      Software you are running, including all modifications you have made.
+
+   b) Be made available under the same AGPL v3 license and these additional
+      terms, without additional restrictions.
+
+   c) Be accessible via a prominent link in the user interface of your
+      Network Service, such as in the footer, an about page, or a
+      dedicated open source disclosure page.
+
+   d) Remain available for as long as you continue to operate the Network
+      Service, and for a minimum of three (3) years after you cease
+      operating it.
+
+3. COMMERCIAL HOSTED SERVICES
+
+   If you operate a commercial Network Service — meaning you charge users
+   money, collect payment, or derive revenue in any form from a deployment
+   of the Software — you must additionally:
+
+   a) Clearly disclose in your terms of service or pricing page that your
+      service is built on Helio, an open source project licensed under
+      the AGPL v3.
+
+   b) Provide a link to the original Helio repository at
+      https://github.com/kayodeDcreative/Helio-by-Gately.
+
+   c) Not misrepresent the origin of the Software or imply that your
+      hosted service is the official or canonical version of Helio.
+
+===============================================================================
+
+SECTION C — GATELY TRADEMARK AND BRANDING RESTRICTIONS
+
+4. GATELY MARKS ARE NOT LICENSED
+
+   This license does NOT grant you any right, title, or interest in or to
+   the Gately Marks. The Gately Marks are proprietary trademarks of
+   kayodecreative and are expressly excluded from the rights granted by
+   the AGPL v3 and these additional terms.
+
+   No provision of this license shall be construed as granting, by
+   implication, estoppel, or otherwise, any license or right to use the
+   Gately Marks without the prior written permission of kayodecreative.
+
+5. PROHIBITED USES OF GATELY MARKS
+
+   You must not use the Gately Marks in any of the following ways without
+   explicit prior written consent from kayodecreative:
+
+   a) As the name or part of the name of any product, service, application,
+      platform, or company derived from or competing with the Software.
+
+   b) In any domain name, subdomain, URL, or web address associated with
+      a Derivative Work or Network Service.
+
+   c) In any logo, icon, badge, or visual identity used in connection with
+      a Derivative Work or Network Service.
+
+   d) In any marketing materials, advertisements, press releases, social
+      media profiles, or promotional content that could create the
+      impression of affiliation with or endorsement by Gately.
+
+   e) In any way that suggests your product or service is officially
+      associated with, sponsored by, certified by, or endorsed by Gately
+      or kayodecreative.
+
+   f) In any way that is likely to cause confusion among users as to the
+      source, origin, or affiliation of your product or service.
+
+   g) In combination with your own brand name in a manner that implies
+      a partnership, joint venture, or official relationship with Gately.
+
+6. MANDATORY REMOVAL OF GATELY BRANDING
+
+   If you fork, modify, redistribute, or deploy the Software or any
+   Derivative Work, you must, prior to any public distribution or
+   deployment:
+
+   a) Remove the Gately logo from all locations in the user interface,
+      including but not limited to the site footer, header, login pages,
+      email templates, and any other public-facing surfaces.
+
+   b) Remove or replace all references to "Gately" in the user interface,
+      configuration files, default content, and documentation that would
+      be visible to end users of your deployment.
+
+   c) Replace the Gately logo file(s) in the repository with your own
+      branding assets or generic placeholder assets.
+
+   d) Update the default configuration (including but not limited to
+      src/data/config.ts or equivalent) to reflect your own branding
+      rather than Gately's.
+
+   e) Ensure that no Gately Marks appear in any automatically generated
+      output, emails, or notifications produced by your deployment.
+
+7. PERMITTED REFERENCES TO GATELY
+
+   Notwithstanding Section C(5) and C(6), the following references to
+   Gately are permitted without prior written consent:
+
+   a) Factual, nominative references in source code comments, commit
+      messages, or developer-facing documentation that accurately describe
+      the origin of the Software (e.g. "This project is based on Helio,
+      originally developed by Gately").
+
+   b) The attribution notice required under Section D of these terms.
+
+   c) References in academic, journalistic, or comparative contexts that
+      are clearly not commercial in nature and do not imply affiliation.
+
+===============================================================================
+
+SECTION D — ATTRIBUTION REQUIREMENTS
+
+8. MANDATORY ATTRIBUTION
+
+   Any deployment of the Software or a Derivative Work that is accessible
+   to users — whether publicly or within a private organisation — must
+   include a visible attribution notice. This notice must:
+
+   a) Read substantially as follows:
+      "Based on Helio by Gately — https://usegately.com"
+
+   b) Be placed in a location that is reasonably visible to users, such
+      as the site footer, an about page, an open source acknowledgements
+      page, or within the application's help or settings section.
+
+   c) Include a hyperlink to https://usegately.com where the deployment
+      medium supports hyperlinks.
+
+   d) Not be hidden, obfuscated, rendered in a font size smaller than
+      the surrounding body text, or otherwise made difficult to read.
+
+9. SOURCE CODE ATTRIBUTION
+
+   In addition to the user-facing attribution in Section D(8), you must
+   retain all existing copyright notices, author attributions, and license
+   headers in all source files. You must not remove, alter, or obscure
+   any copyright notice or attribution comment that was present in the
+   original Software.
+
+10. ATTRIBUTION IN DERIVATIVE WORKS
+
+    If you publish a Derivative Work (including a public fork), the
+    repository README, documentation, and any published package metadata
+    must clearly state that the work is derived from Helio by Gately and
+    include a link to the original repository at:
+    https://github.com/kayodeDcreative/Helio-by-Gately
+
+===============================================================================
+
+SECTION E — HELIO NAME AND PROJECT IDENTITY
+
+11. USE OF THE HELIO NAME
+
+    The name "Helio" may be used to accurately describe the Software in
+    the following contexts:
+
+    a) Referring to the original open source project (e.g. "We use Helio
+       for our documentation").
+
+    b) Describing a Derivative Work's origin (e.g. "Built on Helio").
+
+    c) In developer-facing documentation, blog posts, or technical
+       articles that accurately describe the Software.
+
+12. RESTRICTIONS ON THE HELIO NAME
+
+    You must not use the name "Helio" in the following ways:
+
+    a) As the primary name of a competing commercial product or service
+       without clearly distinguishing it from the original Helio project.
+
+    b) In a way that implies your Derivative Work is the official,
+       canonical, or authoritative version of Helio.
+
+    c) In combination with terms such as "official", "certified",
+       "authorised", or "approved" without written consent from
+       kayodecreative.
+
+===============================================================================
+
+SECTION F — ENFORCEMENT AND REMEDIES
+
+13. TERMINATION FOR BREACH
+
+    Any breach of the additional terms set out in Sections A through E
+    of this license will result in automatic termination of your rights
+    under this license, including all rights granted by the AGPL v3.
+    Upon termination, you must immediately cease all use, distribution,
+    and deployment of the Software and any Derivative Works.
+
+14. CURE PERIOD
+
+    If you become aware that you are in breach of these additional terms,
+    you have thirty (30) days from the date you first become aware of the
+    breach to cure it. If you cure the breach within this period, your
+    rights under this license will be reinstated automatically. If you
+    fail to cure the breach within thirty (30) days, your rights under
+    this license are permanently terminated.
+
+15. INJUNCTIVE RELIEF
+
+    You acknowledge that a breach of the trademark and branding
+    restrictions in Section C may cause irreparable harm to Gately and
+    kayodecreative for which monetary damages would be an inadequate
+    remedy. Accordingly, kayodecreative shall be entitled to seek
+    injunctive or other equitable relief in addition to any other
+    remedies available at law or in equity.
+
+16. GOVERNING LAW
+
+    These additional terms shall be governed by and construed in
+    accordance with applicable law. Any disputes arising under these
+    additional terms shall be subject to the exclusive jurisdiction of
+    the courts of competent jurisdiction.
+
+===============================================================================
+
+SECTION G — GENERAL PROVISIONS
+
+17. SEVERABILITY
+
+    If any provision of these additional terms is held to be invalid,
+    illegal, or unenforceable, the remaining provisions shall continue
+    in full force and effect. The invalid or unenforceable provision
+    shall be modified to the minimum extent necessary to make it valid
+    and enforceable.
+
+18. NO WAIVER
+
+    Failure by kayodecreative to enforce any provision of these
+    additional terms shall not constitute a waiver of the right to
+    enforce that provision in the future.
+
+19. ENTIRE AGREEMENT
+
+    These additional terms, together with the GNU Affero General Public
+    License v3, constitute the entire agreement between you and
+    kayodecreative with respect to the Software and supersede all prior
+    or contemporaneous understandings regarding the subject matter herein.
+
+20. CONTACT
+
+    For permissions beyond the scope of this license, including requests
+    to use the Gately Marks or to obtain a commercial license that does
+    not require open source disclosure, please contact:
+
+    kayodecreative
+    Email: support@usegately.com
+    Website: https://usegately.com
+
+    Commercial licensing options are available for organisations that
+    wish to use Helio in a proprietary or closed-source context.
+
+===============================================================================
+
+SUMMARY (non-binding, for convenience only)
+
+This is a human-readable summary of the key points. The full license text
+above is the legally binding document.
+
+  - You CAN use, modify, and self-host Helio for free.
+  - You CAN build internal tools and private deployments.
+  - You CAN fork and redistribute under the same AGPL v3 license.
+  - You MUST open source your modifications if you run a hosted service.
+  - You MUST keep the "Based on Helio by Gately" attribution visible.
+  - You MUST remove all Gately logos and branding from forks/deployments.
+  - You CANNOT use the Gately name or logo in your product or marketing.
+  - You CANNOT run a commercial hosted service without open sourcing changes.
+  - You CANNOT claim your fork is the official or endorsed version of Helio.
+
+For commercial licensing without these restrictions, contact support@usegately.com
+
+===============================================================================

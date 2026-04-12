@@ -18,7 +18,7 @@ We take the security of Helio seriously. If you believe you have found a securit
 - Disclose the vulnerability publicly before it has been addressed
 
 ### Please DO:
-1. Email us at security@usegately.com (or your security email)
+1. Email us at support@usegately.com (or your security email)
 2. Include the following information:
    - Type of vulnerability
    - Full paths of source file(s) related to the vulnerability

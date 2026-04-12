@@ -18,7 +18,7 @@ Please do not open a public GitHub issue for security vulnerabilities. This help
 
 ### 2. Report Privately
 
-Send your vulnerability report to: **security@usegately.com**
+Send your vulnerability report to: **support@usegately.com**
 
 Include the following information:
 - Description of the vulnerability
@@ -117,7 +117,7 @@ We currently do not have a formal bug bounty program, but we deeply appreciate s
 
 If you have questions about security that don't involve reporting a vulnerability, please:
 - Open a GitHub Discussion
-- Email us at hello@usegately.com
+- Email us at support@usegately.com
 
 ---
 

@@ -454,25 +454,23 @@ const baseUrl = subPathDomain ? `${publicOrigin}${publicPathPrefix}` : (config.s
       <slot />
       
       {/* Global Footer */}
-      <footer class="mt-auto border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer class="border-t border-border bg-background">
+        <div class="mx-auto px-4 md:px-8 py-5" style="max-width: 1400px;">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <img src="/gately_logo_acent.svg" alt="Gately Logo" class="h-6 w-6" />
-              <span class="text-sm text-gray-600 dark:text-gray-400">
-                Helio by <a href="https://usegately.com" target="_blank" rel="noopener noreferrer" class="font-medium text-gray-900 dark:text-white hover:underline">Gately</a>
+              <img src="/gately_logo_acent.svg" alt="Gately" class="h-5 w-5 flex-shrink-0" />
+              <span class="text-sm text-foreground/50">
+                Helio by <a href="https://usegately.com" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground/80 hover:text-foreground transition-colors">Gately</a>
               </span>
             </div>
-            <div class="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
-              <a href="https://github.com/kayodeDcreative/Helio-by-Gately" target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">
+            <div class="flex items-center gap-5 text-sm text-foreground/40">
+              <a href="https://github.com/kayodeDcreative/Helio-by-Gately" target="_blank" rel="noopener noreferrer" class="hover:text-foreground/70 transition-colors">
                 GitHub
               </a>
-              <a href="https://usegately.com/docs" target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 dark:hover:text-white transition-colors">
-                Documentation
+              <a href="https://usegately.com/docs" target="_blank" rel="noopener noreferrer" class="hover:text-foreground/70 transition-colors">
+                Docs
               </a>
-              <span class="text-gray-400 dark:text-gray-600">
-                © {new Date().getFullYear()}
-              </span>
+              <span>© {new Date().getFullYear()}</span>
             </div>
           </div>
         </div>
