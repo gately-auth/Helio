@@ -161,17 +161,29 @@ export const stepsBlockSpec = createReactBlockSpec(
     type: 'step' as const,
     propSchema: {
       ...defaultProps,
-      stepTitle:  { default: '' },
-      stepNumber: { default: 1 },
+      stepTitle:    { default: '' },
+      stepNumber:   { default: 1 },
+      stepBody:     { default: '' },
+      imageUrl:     { default: '' },
+      codeLanguage: { default: '' },
+      codeContent:  { default: '' },
+      calloutType:  { default: '' },
+      calloutText:  { default: '' },
     },
-    content: 'inline',
+    content: 'none',
   },
   {
-    render: ({ block, contentRef }) => {
-      const num   = block.props.stepNumber ?? 1;
-      const title = block.props.stepTitle ?? '';
+    render: ({ block }) => {
+      const { stepNumber, stepTitle, stepBody, imageUrl, codeLanguage, codeContent, calloutType, calloutText } = block.props;
+      const num   = stepNumber ?? 1;
+      const title = String(stepTitle ?? '');
+      const body  = String(stepBody ?? '');
+
+      const calloutStyle = calloutType ? (CALLOUT_STYLES[String(calloutType)] || CALLOUT_STYLES.info) : null;
+
       return (
         <div className="flex gap-4 my-4 w-full">
+          {/* Left — number + connector line */}
           <div className="flex flex-col items-center flex-shrink-0">
             <div
               className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
@@ -183,13 +195,106 @@ export const stepsBlockSpec = createReactBlockSpec(
                 lineHeight: 1,
               }}
             >
-              {num}
+              {String(num)}
             </div>
             <div className="w-px flex-1 bg-border mt-1" />
           </div>
-          <div className="flex-1 pb-4 min-w-0">
-            {title && <div className="font-semibold text-base text-foreground mb-1">{title}</div>}
-            <div ref={contentRef} className="text-muted-foreground text-sm" />
+
+          {/* Right — content */}
+          <div className="flex-1 pb-6 min-w-0">
+            {title && (
+              <div className="font-semibold text-base text-foreground mb-1">{title}</div>
+            )}
+
+            {/* Body text */}
+            {body && (
+              <p className="text-muted-foreground text-sm mb-2">{body}</p>
+            )}
+
+            {/* Optional image */}
+            {imageUrl && (
+              <div className="mt-3 rounded-xl overflow-hidden border border-border">
+                <img
+                  src={String(imageUrl)}
+                  alt={String(title) || ''}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                />
+              </div>
+            )}
+
+            {/* Optional code block */}
+            {codeContent && (
+              <div className="mt-3 rounded-xl overflow-hidden" style={{ border: '1px solid var(--code-block-border, hsl(0 0% 15%))' }}>
+                <div className="flex items-center justify-between px-3 py-1.5" style={{
+                  backgroundColor: 'var(--code-block-header-bg, hsl(0 0% 9%))',
+                  borderBottom: '1px solid var(--code-block-border, hsl(0 0% 15%))',
+                }}>
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-widest" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                    {codeLanguage || 'code'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard?.writeText(String(codeContent))}
+                    style={{
+                      background: 'transparent',
+                      border: '1px solid hsl(var(--border))',
+                      color: 'hsl(var(--muted-foreground))',
+                      borderRadius: '0.25rem',
+                      padding: '0.125rem 0.5rem',
+                      fontSize: '0.6875rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.25rem',
+                    }}
+                  >
+                    <iconify-icon icon="hugeicons:copy-01" width="11" height="11" />
+                    Copy
+                  </button>
+                </div>
+                <pre style={{
+                  margin: 0,
+                  padding: '0.75rem 1rem',
+                  fontSize: '0.75rem',
+                  lineHeight: '1.6',
+                  overflowX: 'auto',
+                  backgroundColor: 'var(--code-block-bg, hsl(0 0% 7%))',
+                  color: 'var(--foreground)',
+                  fontFamily: "'Geist Mono', ui-monospace, monospace",
+                }}>
+                  {String(codeContent)}
+                </pre>
+              </div>
+            )}
+
+            {/* Optional callout */}
+            {calloutType && calloutText && calloutStyle && (
+              <div
+                className="step-callout mt-3"
+                data-callout-type={calloutType}
+                style={{
+                  display: 'flex',
+                  gap: '0.625rem',
+                  padding: '0.75rem 1rem',
+                  borderRadius: '0.75rem',
+                  border: `1px solid ${calloutStyle.border}`,
+                  background: calloutStyle.bg,
+                }}
+              >
+                <span style={{ flexShrink: 0, color: CALLOUT_ICON_COLORS[String(calloutType)] || '#3b82f6' }}>
+                  <iconify-icon icon={CALLOUT_ICONS[String(calloutType)] || CALLOUT_ICONS.info} width="16" height="16" />
+                </span>
+                <span style={{ fontSize: '0.8125rem', lineHeight: '1.5', color: 'var(--foreground)' }}>
+                  {String(calloutText)}
+                </span>
+                <style>{`
+                  .dark .step-callout[data-callout-type="${calloutType}"] {
+                    border-color: ${calloutStyle.darkBorder} !important;
+                    background: ${calloutStyle.darkBg} !important;
+                  }
+                `}</style>
+              </div>
+            )}
           </div>
         </div>
       );

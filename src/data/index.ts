@@ -49,6 +49,9 @@ import { welcomeArticle } from './articles/getting-started/welcome';
 import { installationArticle } from './articles/getting-started/installation';
 import { quickStartArticle } from './articles/getting-started/quick-start';
 import { projectStructureArticle } from './articles/getting-started/project-structure';
+import { pageSlugsArticle } from './articles/getting-started/page-slugs';
+import { pageTreeArticle } from './articles/getting-started/page-tree';
+import { mdxSupportArticle } from './articles/getting-started/mdx-support';
 
 // ─── Articles: Template Components ───────────────────────────────────────────
 import { componentsOverviewArticle } from './articles/components/overview';
@@ -59,6 +62,15 @@ import { ctaBlockArticle } from './articles/components/cta-block';
 import { faqBlockArticle } from './articles/components/faq-block';
 import { sidebarBlockArticle } from './articles/components/sidebar-block';
 import { searchBlockArticle } from './articles/components/search-block';
+import { calloutArticle } from './articles/components/callout';
+import { accordionBlockArticle } from './articles/components/accordion-block';
+import { tabsBlockArticle } from './articles/components/tabs-block';
+import { stepsBlockArticle } from './articles/components/steps-block';
+import { codeGroupBlockArticle } from './articles/components/code-group-block';
+import { expandableBlockArticle } from './articles/components/expandable-block';
+import { paramFieldsArticle } from './articles/components/param-fields';
+import { imageBlockArticle } from './articles/components/image-block';
+import { dividerQuoteArticle } from './articles/components/divider-quote';
 
 // ─── Articles: Guides ─────────────────────────────────────────────────────────
 import { configurationArticle } from './articles/guides/configuration';
@@ -67,6 +79,10 @@ import { addingContentArticle } from './articles/guides/adding-content';
 import { deployingArticle } from './articles/guides/deploying';
 import { seoArticle } from './articles/guides/seo';
 import { searchArticle } from './articles/guides/search';
+import { tableOfContentsArticle } from './articles/guides/table-of-contents';
+import { articleFeedbackArticle } from './articles/guides/article-feedback';
+import { askAiArticle } from './articles/guides/ask-ai';
+import { searchGuideArticle } from './articles/guides/search-guide';
 
 // ─── Articles: API Reference ──────────────────────────────────────────────────
 import { apiIntroductionArticle } from './articles/api-reference/introduction';
@@ -119,7 +135,10 @@ export const articles = [
   installationArticle,
   quickStartArticle,
   projectStructureArticle,
-  // Template Components
+  pageSlugsArticle,
+  pageTreeArticle,
+  mdxSupportArticle,
+  // Components
   componentsOverviewArticle,
   heroBlockArticle,
   textBlockArticle,
@@ -128,6 +147,15 @@ export const articles = [
   faqBlockArticle,
   sidebarBlockArticle,
   searchBlockArticle,
+  calloutArticle,
+  accordionBlockArticle,
+  tabsBlockArticle,
+  stepsBlockArticle,
+  codeGroupBlockArticle,
+  expandableBlockArticle,
+  paramFieldsArticle,
+  imageBlockArticle,
+  dividerQuoteArticle,
   // Guides
   configurationArticle,
   themingArticle,
@@ -135,6 +163,10 @@ export const articles = [
   deployingArticle,
   seoArticle,
   searchArticle,
+  tableOfContentsArticle,
+  articleFeedbackArticle,
+  askAiArticle,
+  searchGuideArticle,
   // API Reference
   apiIntroductionArticle,
   apiAuthenticationArticle,

@@ -1,4 +1,4 @@
-import { bn, h2, h3, p, bullet, numbered, codeBlock, callout, codeGroup, tabs, divider } from '../../blocks';
+import { bn, h2, h3, p, bullet, numbered, codeBlock, callout, codeGroup, tabs, divider, step } from '../../blocks';
 
 export const installationArticle = {
   id: 'installation',
@@ -22,7 +22,7 @@ export const installationArticle = {
 
     h2('Clone the repository'),
     p('Start by cloning the Helio repo to your local machine:'),
-    codeBlock('git clone https://github.com/your-org/helio.git\ncd helio', 'bash'),
+    codeBlock('git clone https://github.com/kayodeDcreative/Helio-by-Gately.git\ncd Helio-by-Gately', 'bash'),
 
     h2('Install dependencies'),
     p('Install all dependencies using your preferred package manager:'),
@@ -50,9 +50,22 @@ export const installationArticle = {
     callout('note', 'If you see a .env.example file, you can safely ignore it. All data comes from src/data/ in local mode.'),
 
     h2('Next steps'),
-    numbered('Open src/data/config.ts and update portal_name, primary_color, and welcome_title'),
-    numbered('Replace the template articles in src/data/articles/ with your own content'),
-    numbered('Run npm run build to check for any TypeScript errors before deploying'),
-    numbered('Run npm run deploy to publish to Cloudflare Pages'),
+    step(1, 'Open src/data/config.ts and update portal_name, primary_color, and welcome_title', '', {
+      imageUrl: '/gately_og.png',
+      calloutType: 'tips',
+      calloutText: 'Change primary_color to your brand color — it updates buttons, links, and active states across the entire site instantly.',
+    }),
+    step(2, 'Replace the template articles in src/data/articles/ with your own content', '', {
+      code: { language: 'bash', code: 'src/data/articles/\n  getting-started/   ← edit these\n  guides/            ← or add new folders\n  api-reference/' },
+    }),
+    step(3, 'Run npm run build to check for TypeScript errors before deploying', '', {
+      code: { language: 'bash', code: 'npm run build' },
+      calloutType: 'info',
+      calloutText: 'The build runs astro check first — it catches TypeScript errors before they reach production.',
+    }),
+    step(4, 'Run npm run deploy to publish to Cloudflare Pages', '', {
+      code: { language: 'bash', code: 'npm run deploy' },
+      imageUrl: '/gately_og.png',
+    }),
   ]),
 };

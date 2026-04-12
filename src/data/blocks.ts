@@ -91,10 +91,25 @@ export const accordion = (accordionTitle: string, accordionBody: string) => ({
   content: [], children: [],
 });
 
-export const step = (stepNumber: number, stepTitle: string, body: string) => ({
+export const step = (stepNumber: number, stepTitle: string, body: string, opts?: {
+  imageUrl?: string;
+  code?: { language: string; code: string };
+  calloutType?: string;
+  calloutText?: string;
+}) => ({
   id: uid(), type: 'step',
-  props: { stepNumber, stepTitle, textColor: 'default', backgroundColor: 'default', textAlignment: 'left' },
-  content: [{ type: 'text', text: body, styles: {} }], children: [],
+  props: {
+    stepNumber,
+    stepTitle,
+    stepBody: body,
+    imageUrl: opts?.imageUrl || '',
+    codeLanguage: opts?.code?.language || '',
+    codeContent: opts?.code?.code || '',
+    calloutType: opts?.calloutType || '',
+    calloutText: opts?.calloutText || '',
+    textColor: 'default', backgroundColor: 'default', textAlignment: 'left',
+  },
+  content: [], children: [],
 });
 
 export const card = (opts: { icon?: string; cardTitle: string; cardBody: string; href?: string; imageUrl?: string }) => ({
