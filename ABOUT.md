@@ -101,4 +101,4 @@ Special thanks to:
 
 ---
 
-**Questions?** Open a [GitHub Discussion](https://github.com/yourusername/helio/discussions) or reach out to us at [hello@usegately.com](mailto:hello@usegately.com)
+**Questions?** Open a [GitHub Discussion](https://github.com/kayodeDcreative/Helio-by-Gately/discussions) or reach out to us at [hello@usegately.com](mailto:hello@usegately.com)

@@ -69,7 +69,7 @@ This roadmap outlines planned features and improvements for Helio. Items are sub
 
 ## Community Requests
 
-Vote on features in [GitHub Discussions](https://github.com/yourusername/helio/discussions)!
+Vote on features in [GitHub Discussions](https://github.com/kayodeDcreative/Helio-by-Gately/discussions)!
 
 Popular requests:
 - [ ] Video embed support

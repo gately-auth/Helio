@@ -2,18 +2,18 @@
   "name": "helio",
   "type": "module",
   "version": "1.0.0",
-  "description": "Modern help center and documentation template built with Astro",
-  "keywords": ["astro", "documentation", "help-center", "docs", "knowledge-base", "support"],
-  "homepage": "https://github.com/yourusername/helio#readme",
+  "description": "Modern help center and documentation template built with Astro by Gately",
+  "keywords": ["astro", "documentation", "help-center", "docs", "knowledge-base", "support", "gately", "helio"],
+  "homepage": "https://github.com/kayodeDcreative/Helio-by-Gately#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/helio.git"
+    "url": "git+https://github.com/kayodeDcreative/Helio-by-Gately.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/helio/issues"
+    "url": "https://github.com/kayodeDcreative/Helio-by-Gately/issues"
   },
   "license": "MIT",
-  "author": "Your Name",
+  "author": "Gately (kayodecreative)",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

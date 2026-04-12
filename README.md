@@ -9,10 +9,10 @@
 *Built by [Gately](https://usegately.com) (kayodecreative) and open sourced for the community*
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/yourusername/helio?style=social)](https://github.com/yourusername/helio)
+[![GitHub Stars](https://img.shields.io/github/stars/kayodeDcreative/Helio-by-Gately?style=social)](https://github.com/kayodeDcreative/Helio-by-Gately)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Demo](https://helio-demo.pages.dev) · [Documentation](https://usegately.com/docs) · [Report Bug](https://github.com/yourusername/helio/issues) · [Request Feature](https://github.com/yourusername/helio/issues)
+[Demo](https://helio-demo.pages.dev) · [Documentation](https://usegately.com/docs) · [Report Bug](https://github.com/kayodeDcreative/Helio-by-Gately/issues) · [Request Feature](https://github.com/kayodeDcreative/Helio-by-Gately/issues)
 
 </div>
 
@@ -627,7 +627,7 @@ npm run dev
 **Option 2: Clone the repository**
 
 ```bash
-git clone https://github.com/yourusername/helio.git
+git clone https://github.com/kayodeDcreative/Helio-by-Gately.git
 cd helio
 npm install
 npm run dev
@@ -855,7 +855,11 @@ While the core is free, we offer premium features for teams:
 
 MIT License - see [LICENSE](LICENSE) for details.
 
+Copyright (c) 2026 Helio by Gately (kayodecreative)
+
 Free for personal and commercial use. Attribution appreciated but not required.
+
+Third-party licenses: See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ---
 
@@ -872,15 +876,15 @@ Built with amazing open source tools:
 ## 📞 Support & Community
 
 - 📖 [Documentation](https://usegately.com/docs)
-- 💬 [GitHub Discussions](https://github.com/yourusername/helio/discussions)
-- 🐛 [Issue Tracker](https://github.com/yourusername/helio/issues)
-- 🐦 [Twitter](https://twitter.com/yourusername)
+- 💬 [GitHub Discussions](https://github.com/kayodeDcreative/Helio-by-Gately/discussions)
+- 🐛 [Issue Tracker](https://github.com/kayodeDcreative/Helio-by-Gately/issues)
+- 🐦 [Twitter](https://twitter.com/kayodecreative)
 
 ---
 
 <div align="center">
 
-**[⭐ Star us on GitHub](https://github.com/yourusername/helio)** — it helps!
+**[⭐ Star us on GitHub](https://github.com/kayodeDcreative/Helio-by-Gately)** — it helps!
 
 Made with ❤️ by the Helio team
 

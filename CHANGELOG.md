@@ -91,4 +91,4 @@ Security improvements and vulnerability fixes
 
 ---
 
-[1.0.0]: https://github.com/yourusername/helio/releases/tag/v1.0.0
+[1.0.0]: https://github.com/kayodeDcreative/Helio-by-Gately/releases/tag/v1.0.0

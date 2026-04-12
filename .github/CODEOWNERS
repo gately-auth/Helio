@@ -1,0 +1,20 @@
+# Code owners for Helio
+# These users will be automatically requested for review when someone opens a pull request
+
+# Default owners for everything in the repo
+* @kayodeDcreative
+
+# Core configuration and data
+/src/data/ @kayodecreative
+/src/lib/ @kayodecreative
+
+# Documentation
+*.md @kayodecreative
+/docs/ @kayodecreative
+
+# GitHub workflows and templates
+/.github/ @kayodecreative
+
+# Build and deployment
+/astro.config.mjs @kayodecreative
+/package.json @kayodecreative
