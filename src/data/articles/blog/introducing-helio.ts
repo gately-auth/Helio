@@ -22,8 +22,8 @@ export const introducingHelioArticle = {
 
     h2('What\'s included'),
     cardGroup(2, [
-      { icon: 'hugeicons:rocket-01', title: 'Zero config content', body: 'Write articles as TypeScript files. No database, no CMS, no API calls. Just edit a file and save.' },
-      { icon: 'hugeicons:search-01', title: 'Instant search', body: 'Full-text client-side search across all articles. Cmd+K opens it from anywhere.' },
+      { imageUrl: '/helpcenter-shots.png', title: 'Zero config content', body: 'Write articles as TypeScript files. No database, no CMS, no API calls. Just edit a file and save.' },
+      { imageUrl: '/gately_og.png', title: 'Instant search', body: 'Full-text client-side search across all articles. Cmd+K opens it from anywhere.' },
       { icon: 'hugeicons:ai-brain-01', title: 'Local AI assistant', body: 'Ask AI panel with keyword search — no API key or external service required.' },
       { icon: 'hugeicons:layout-01', title: 'Rich content blocks', body: 'Callouts, tabs, code groups, steps, cards, accordions, param fields — all composable.' },
     ]),

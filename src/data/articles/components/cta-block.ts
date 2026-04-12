@@ -17,8 +17,8 @@ export const ctaBlockArticle = {
 
     h2('Live example — 2 column grid'),
     cardGroup(2, [
-      { icon: 'hugeicons:rocket-01', title: 'Getting Started', body: 'Install Helio and make your first content change in under 5 minutes.', href: '/article/quick-start' },
-      { icon: 'hugeicons:book-open-01', title: 'Configuration Guide', body: 'All available config options — branding, fonts, SEO, sidebar styles.', href: '/article/configuration-guide' },
+      { imageUrl: '/helpcenter-shots.png', title: 'Getting Started', body: 'Install Helio and make your first content change in under 5 minutes.', href: '/article/quick-start' },
+      { imageUrl: '/gately_og.png', title: 'Configuration Guide', body: 'All available config options — branding, fonts, SEO, sidebar styles.', href: '/article/configuration-guide' },
       { icon: 'hugeicons:code', title: 'API Reference', body: 'Full API documentation with request/response examples and parameter tables.', href: '/article/api-introduction' },
       { icon: 'hugeicons:wrench-01', title: 'Troubleshooting', body: 'Common errors and how to fix them — 401, 429, network errors, and more.', href: '/article/common-errors' },
     ]),
@@ -54,7 +54,7 @@ export const ctaBlockArticle = {
       `cardGroup(2, [\n  {\n    imageUrl: '/screenshots/dashboard.png',\n    title: 'Dashboard Overview',\n    body: 'A tour of the main dashboard and its key features.',\n    href: '/article/dashboard',\n  },\n])`,
       'typescript'
     ),
-    callout('note', 'Images are cropped to a fixed height (h-36 / 144px) with object-cover. Use landscape images for best results.'),
+    callout('note', 'Images are cropped to a fixed height (180px) with object-cover. Use landscape images for best results. When an imageUrl is set, the icon is hidden to avoid overlap.'),
 
     h2('Icons'),
     p('Card icons come from the Hugeicons set, loaded from the local @iconify-json/hugeicons package. Browse available icons at hugeicons.com and use the icon name in the format hugeicons:icon-name.'),

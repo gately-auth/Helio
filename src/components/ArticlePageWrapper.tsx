@@ -387,7 +387,7 @@ export default function ArticlePageWrapper({
       <div className="flex-1 overflow-hidden">
         <div className="flex mx-auto gap-8 h-full pr-4 md:pr-8" style={{ maxWidth: '1400px' }}>
           {/* Sidebar - Left Column — desktop only */}
-          <div data-astro-transition-persist="sidebar" className="hidden lg:block">
+          <div data-astro-transition-persist="sidebar" className="hidden lg:block self-start sticky top-0" style={{ height: 'calc(100vh - var(--header-height, 57px))' }}>
             <HelpCenterSidebar
               config={config}
               categories={filteredCategories}

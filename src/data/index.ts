@@ -21,11 +21,21 @@ import { blogCategory } from './categories/blog';
 import { themesCategory } from './categories/themes';
 import { dataSourcesCategory } from './categories/data-sources';
 import { gatelyCategory } from './categories/gately';
+import {
+  navigationCategory,
+  navigationFoldersSubCategory,
+  navigationCategoriesSubCategory,
+  navigationSidebarSubCategory,
+} from './categories/navigation';
 
 export const categories = [
   gettingStartedCategory,
   componentsCategory,
   guidesCategory,
+  navigationCategory,
+  navigationFoldersSubCategory,
+  navigationCategoriesSubCategory,
+  navigationSidebarSubCategory,
   dataSourcesCategory,
   themesCategory,
   gatelyCategory,
@@ -67,6 +77,14 @@ import { commonErrorsArticle } from './articles/troubleshooting/common-errors';
 import { performanceArticle } from './articles/troubleshooting/performance';
 import { buildErrorsArticle } from './articles/troubleshooting/build-errors';
 import { darkModeIssuesArticle } from './articles/troubleshooting/dark-mode-issues';
+
+// ─── Articles: Navigation ─────────────────────────────────────────────────────
+import { navigationOverviewArticle } from './articles/navigation/navigation-overview';
+import { foldersArticle } from './articles/navigation/folders';
+import { categoriesArticle } from './articles/navigation/categories';
+import { subcategoriesArticle } from './articles/navigation/subcategories';
+import { sidebarOverviewArticle } from './articles/navigation/sidebar-overview';
+import { sidebarCustomizationArticle } from './articles/navigation/sidebar-customization';
 
 // ─── Articles: Themes ─────────────────────────────────────────────────────────
 import { themesOverviewArticle } from './articles/themes/overview';
@@ -125,6 +143,13 @@ export const articles = [
   performanceArticle,
   buildErrorsArticle,
   darkModeIssuesArticle,
+  // Navigation
+  navigationOverviewArticle,
+  foldersArticle,
+  categoriesArticle,
+  subcategoriesArticle,
+  sidebarOverviewArticle,
+  sidebarCustomizationArticle,
   // Themes
   themesOverviewArticle,
   customThemeArticle,

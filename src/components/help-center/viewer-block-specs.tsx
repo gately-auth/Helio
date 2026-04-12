@@ -87,28 +87,26 @@ export const cardBlockSpec = createReactBlockSpec(
     render: ({ block }) => {
       const { icon, href, imageUrl, cardTitle, cardBody } = block.props;
       const inner = (
-        <div className="flex flex-col flex-1">
-          {imageUrl && <img src={imageUrl} alt="" className="w-full h-36 object-cover rounded-t-2xl" />}
+        <div className="flex flex-col flex-1 overflow-hidden">
+          {imageUrl && (
+            <div className="w-full overflow-hidden bg-muted" style={{ height: '180px' }}>
+              <img src={String(imageUrl)} alt={String(cardTitle) || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            </div>
+          )}
           <div className="p-5 flex flex-col flex-1">
-            {icon && (
+            {!imageUrl && icon && (
               <span className="mb-2 block" style={{ color: 'var(--viewer-primary, #3b82f6)' }}>
                 <iconify-icon icon={icon} width="24" height="24" />
               </span>
             )}
             {cardTitle && <div className="font-semibold text-base text-foreground mb-1">{cardTitle}</div>}
             {cardBody  && <div className="text-sm text-muted-foreground leading-relaxed">{cardBody}</div>}
-            {href && (
-              <div className="mt-3 flex items-center gap-1 text-xs opacity-60" style={{ color: 'var(--viewer-primary, #3b82f6)' }}>
-                <iconify-icon icon="hugeicons:link-01" width="12" height="12" />
-                <span className="truncate max-w-[200px]">{href}</span>
-              </div>
-            )}
           </div>
         </div>
       );
-      const cls = "relative w-full rounded-2xl border border-border bg-transparent backdrop-blur-sm flex flex-col overflow-hidden transition-shadow hover:shadow-md h-full";
+      const cls = "relative w-full rounded-2xl border border-border bg-card flex flex-col overflow-hidden transition-shadow hover:shadow-md h-full";
       return href
-        ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls} data-card="" style={{ borderRadius: '1rem', height: '100%' }}>{inner}</a>
+        ? <a href={String(href)} target="_blank" rel="noopener noreferrer" className={cls} data-card="" style={{ borderRadius: '1rem', height: '100%', textDecoration: 'none' }}>{inner}</a>
         : <div className={cls} data-card="" style={{ borderRadius: '1rem', height: '100%' }}>{inner}</div>;
     },
   }
@@ -534,28 +532,22 @@ export const cardGroupBlockSpec = createReactBlockSpec(
                 <CardWrapper
                   key={idx}
                   {...linkProps}
-                  className="rounded-2xl border border-border bg-card hover:shadow-md transition-shadow flex flex-col"
+                  className="rounded-2xl border border-border bg-card hover:shadow-md transition-shadow flex flex-col overflow-hidden"
                   style={{ textDecoration: 'none' }}
                 >
                   {card.imageUrl && (
-                    <div className="w-full overflow-hidden rounded-t-2xl">
-                      <img src={card.imageUrl} alt="" className="w-full h-32 object-cover" />
+                    <div className="w-full overflow-hidden bg-muted" style={{ height: '180px' }}>
+                      <img src={card.imageUrl} alt={card.title || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                     </div>
                   )}
                   <div className="p-4 flex flex-col flex-1">
-                    {card.icon && (
+                    {!card.imageUrl && card.icon && (
                       <span className="mb-2 block" style={{ color: 'var(--viewer-primary, #3b82f6)' }}>
                         <iconify-icon icon={card.icon} width="24" height="24" />
                       </span>
                     )}
                     {card.title && <div className="font-semibold text-sm text-foreground mb-1">{card.title}</div>}
                     {card.body && <div className="text-xs text-muted-foreground leading-relaxed">{card.body}</div>}
-                    {card.href && (
-                      <div className="mt-2 flex items-center gap-1 text-xs" style={{ color: 'var(--viewer-primary, #3b82f6)' }}>
-                        <iconify-icon icon="hugeicons:link-01" width="12" height="12" />
-                        <span className="truncate opacity-60">{card.href}</span>
-                      </div>
-                    )}
                   </div>
                 </CardWrapper>
               );
