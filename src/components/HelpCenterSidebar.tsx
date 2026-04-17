@@ -476,7 +476,7 @@ export function HelpCenterSidebar({
         }}
       />
       <div
-        className="flex-1 overflow-y-auto pt-2 pb-24 pl-3 pr-3 custom-scrollbar"
+        className="flex-1 overflow-y-auto pt-2 pb-24 pr-3 custom-scrollbar"
         style={{
           scrollbarWidth: 'thin',
           scrollbarColor: isDark ? 'rgb(63 63 70) transparent' : 'rgb(212 212 216) transparent',
@@ -486,7 +486,7 @@ export function HelpCenterSidebar({
         {/* Top navigation links */}
         {headerLinks.length > 0 && (
           <div className="border-b py-4 mb-4 border-border/50">
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {headerLinks.map((link: any, index: number) => {
                 // Use different icons for each link position
                 const defaultIcons = [
@@ -503,12 +503,12 @@ export function HelpCenterSidebar({
                     target={link.url.startsWith('http') ? '_blank' : undefined}
                     rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className={cn(
-                      'flex items-center gap-3 py-2.5 text-sm font-medium transition-colors rounded-lg px-2',
-                      isDark ? 'text-zinc-300 hover:text-zinc-100 hover:bg-zinc-800/50' : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100/50'
+                      'flex items-center gap-2.5 py-2 text-sm font-medium transition-colors',
+                      isDark ? 'text-zinc-300 hover:text-zinc-100' : 'text-zinc-700 hover:text-zinc-900'
                     )}
                   >
                     <div className={cn(
-                      'flex items-center justify-center h-8 w-8 rounded-md border flex-shrink-0',
+                      'flex items-center justify-center h-8 w-8 rounded-lg border flex-shrink-0',
                       isDark ? 'border-zinc-700/60 bg-zinc-800/40' : 'border-zinc-200/80 bg-zinc-50/40'
                     )}>
                       <Icon icon={iconToUse} className="h-4 w-4" />

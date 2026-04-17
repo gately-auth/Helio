@@ -21,7 +21,9 @@ const iconMappings = {
   'project-structure': 'hugeicons:folder-01',
   'page-tree': 'hugeicons:hierarchy-square-01',
   'page-slugs': 'hugeicons:link-01',
-  'mdx-support': 'hugeicons:markdown',
+  'mdx-support': 'hugeicons:markdown-01',
+  'mdx': 'hugeicons:markdown-01',
+  'markdown': 'hugeicons:markdown-01',
   
   // API Reference
   'authentication': 'hugeicons:key-01',
@@ -44,7 +46,7 @@ const iconMappings = {
   'search': 'hugeicons:search-01',
   'sidebar': 'hugeicons:sidebar-left',
   'steps': 'hugeicons:task-01',
-  'tabs': 'hugeicons:tabs',
+  'tabs': 'hugeicons:layout-02',
   'text': 'hugeicons:text',
   
   // Data Sources
