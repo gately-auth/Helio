@@ -11,9 +11,19 @@ import { TryItModal } from './TryItModal';
 import {
   calloutBlockSpec, cardBlockSpec, accordionBlockSpec,
   stepsBlockSpec, tabsBlockSpec, iconBlockSpec,
-  codeGroupBlockSpec, cardGroupBlockSpec, imageBlockSpec, paramFieldBlockSpec, responseFieldBlockSpec,
+  codeBlockSpec, codeGroupBlockSpec, cardGroupBlockSpec, imageBlockSpec, paramFieldBlockSpec, responseFieldBlockSpec,
   expandableBlockSpec,
 } from './viewer-block-specs';
+
+// Prism type declaration
+declare global {
+  interface Window {
+    Prism?: {
+      highlightAll: () => void;
+      highlightElement: (element: Element) => void;
+    };
+  }
+}
 
 // HTTP method badge component
 const METHOD_COLORS: Record<string, { bg: string; text: string; border: string }> = {
@@ -44,7 +54,7 @@ const viewerSchema = withMultiColumn(BlockNoteSchema.create({
     callout: calloutBlockSpec, card: cardBlockSpec,
     accordion: accordionBlockSpec, step: stepsBlockSpec,
     tabs: tabsBlockSpec, iconBlock: iconBlockSpec,
-    codeGroup: codeGroupBlockSpec, cardGroup: cardGroupBlockSpec, paramField: paramFieldBlockSpec,
+    codeBlock: codeBlockSpec, codeGroup: codeGroupBlockSpec, cardGroup: cardGroupBlockSpec, paramField: paramFieldBlockSpec,
     responseField: responseFieldBlockSpec, expandable: expandableBlockSpec,
   },
 }));
@@ -54,7 +64,16 @@ interface TocItem { id: string; text: string; level: number; }
 function extractBNBlocks(raw: string) {
   const m = raw.match(/<script data-bn type="application\/json">([\s\S]*?)<\/script>/);
   if (!m) return null;
-  try { return JSON.parse(m[1]); } catch { return null; }
+  try {
+    const blocks = JSON.parse(m[1]);
+    // Sanitize: strip inline content from blocks that use content:'none' in their spec
+    // (step, card, cardGroup, accordion, tabs, codeGroup, iconBlock, cardGroup, expandable)
+    // This prevents BlockNote from rendering stale inline content alongside the spec's own render
+    const CONTENT_NONE_TYPES = new Set(['step', 'card', 'cardGroup', 'accordion', 'tabs', 'codeGroup', 'iconBlock', 'expandable', 'divider']);
+    return blocks.map((b: any) =>
+      CONTENT_NONE_TYPES.has(b.type) ? { ...b, content: [] } : b
+    );
+  } catch { return null; }
 }
 
 const generateId = (t: string) =>
@@ -391,7 +410,7 @@ export function ArticleContentViewer({
     return () => obs.disconnect();
   }, [tocItems, showToc, scrollContainerRef]);
 
-  // Add heading IDs + load Iconify after render
+  // Add heading IDs + load Iconify + Prism after render
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -405,9 +424,83 @@ export function ArticleContentViewer({
         s.async = true;
         document.head.appendChild(s);
       }
+      // Load Prism.js for syntax highlighting
+      if (!document.querySelector('script[src*="prism"]')) {
+        // Load Prism CSS
+        const prismCss = document.createElement('link');
+        prismCss.rel = 'stylesheet';
+        prismCss.href = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css';
+        document.head.appendChild(prismCss);
+        
+        // Add custom Prism overrides to fix line wrapping and fonts
+        const prismOverrides = document.createElement('style');
+        prismOverrides.textContent = `
+          code[class*="language-"],
+          pre[class*="language-"] {
+            font-family: 'Geist Mono', ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            word-break: normal !important;
+            line-height: 1.75 !important;
+          }
+          pre[class*="language-"] {
+            overflow-x: auto !important;
+          }
+          /* Remove all token backgrounds to use code block background */
+          .token.operator,
+          .token.entity,
+          .token.url,
+          .token.variable,
+          .token.string,
+          .token.number,
+          .token.boolean,
+          .token.constant,
+          .token.symbol,
+          .token.deleted,
+          .token.inserted,
+          .token.attr-name,
+          .token.attr-value,
+          .token.keyword,
+          .token.function,
+          .token.class-name,
+          .token.regex,
+          .token.important,
+          .language-css .token.string,
+          .style .token.string {
+            background: transparent !important;
+          }
+        `;
+        document.head.appendChild(prismOverrides);
+        
+        // Load Prism JS
+        const prismJs = document.createElement('script');
+        prismJs.src = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js';
+        prismJs.async = true;
+        document.head.appendChild(prismJs);
+        
+        // Load common language components
+        const languages = ['javascript', 'typescript', 'jsx', 'tsx', 'python', 'bash', 'json', 'css', 'html', 'sql', 'yaml', 'markdown'];
+        prismJs.onload = () => {
+          languages.forEach(lang => {
+            const langScript = document.createElement('script');
+            langScript.src = `https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-${lang}.min.js`;
+            langScript.async = true;
+            document.head.appendChild(langScript);
+          });
+          // Highlight after languages load
+          setTimeout(() => {
+            if (window.Prism) {
+              window.Prism.highlightAll();
+            }
+          }, 500);
+        };
+      } else if (window.Prism) {
+        // Prism already loaded, just highlight
+        window.Prism.highlightAll();
+      }
     }, 100);
     return () => clearTimeout(t);
-  }, [content]);
+  }, [content, articleId]);
 
   // Equal-height cards in column grids — JS sync after render
   useEffect(() => {
@@ -500,6 +593,12 @@ export function ArticleContentViewer({
         // Skip pre elements inside code groups — they have their own copy button
         if (pre.closest('[data-code-group]')) return;
 
+        // Skip if this is inside a BlockNote custom codeblock wrapper
+        if (pre.closest('[data-blocknote-codeblock="true"]')) return;
+
+        // Skip if this pre is inside a custom code block wrapper (already wrapped)
+        if (pre.closest('.code-block-wrapper')) return;
+
         pre.classList.add('copy-button-added');
 
         // Skip if already wrapped
@@ -512,6 +611,7 @@ export function ArticleContentViewer({
         // Build wrapper
         const wrapper = document.createElement('div');
         wrapper.className = 'code-block-wrapper';
+        wrapper.setAttribute('data-blocknote-codeblock', 'true');
 
         // Build header bar
         const header = document.createElement('div');

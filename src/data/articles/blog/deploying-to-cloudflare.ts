@@ -9,7 +9,7 @@ export const deployingToCloudflareArticle = {
   is_published: true,
   display_order: 4,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:cloud' as string | null,
   created_at: '2024-04-10T00:00:00Z',
   updated_at: '2024-04-10T00:00:00Z',
   content: bn([

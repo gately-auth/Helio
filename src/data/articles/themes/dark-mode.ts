@@ -7,7 +7,7 @@ export const darkModeArticle = {
   is_published: true,
   display_order: 3,
   sidebar_title: 'Dark Mode' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:moon-02' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: `

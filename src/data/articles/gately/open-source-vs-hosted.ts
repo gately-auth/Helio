@@ -9,7 +9,7 @@ export const openSourceVsHostedArticle = {
   is_published: true,
   display_order: 4,
   sidebar_title: 'OSS vs Hosted' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:cloud-server' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: bn([

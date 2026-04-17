@@ -7,7 +7,7 @@ export const themingArticle = {
   is_published: true,
   display_order: 2,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:paint-brush-01' as string | null,
   created_at: '2024-01-21T00:00:00Z',
   updated_at: '2024-01-21T00:00:00Z',
   content: `

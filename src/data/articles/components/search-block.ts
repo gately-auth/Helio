@@ -9,7 +9,7 @@ export const searchBlockArticle = {
   is_published: true,
   display_order: 8,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:search-01' as string | null,
   created_at: '2024-01-17T00:00:00Z',
   updated_at: '2024-01-17T00:00:00Z',
   content: bn([

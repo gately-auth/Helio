@@ -9,7 +9,7 @@ export const heroBlockArticle = {
   is_published: true,
   display_order: 2,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:layout-top' as string | null,
   created_at: '2024-01-11T00:00:00Z',
   updated_at: '2024-01-11T00:00:00Z',
   content: bn([

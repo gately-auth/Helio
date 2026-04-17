@@ -7,7 +7,7 @@ export const gatelyAuthArticle = {
   is_published: true,
   display_order: 3,
   sidebar_title: 'Authentication' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:shield-user' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: `

@@ -9,7 +9,7 @@ export const paramFieldsArticle = {
   is_published: true,
   display_order: 8,
   sidebar_title: 'Param & Response Fields' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:settings-02' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: bn([

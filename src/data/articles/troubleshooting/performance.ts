@@ -7,7 +7,7 @@ export const performanceArticle = {
   is_published: true,
   display_order: 2,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:dashboard-speed-02' as string | null,
   created_at: '2024-02-02T00:00:00Z',
   updated_at: '2024-02-02T00:00:00Z',
   content: `

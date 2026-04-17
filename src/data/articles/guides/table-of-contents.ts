@@ -9,7 +9,7 @@ export const tableOfContentsArticle = {
   is_published: true,
   display_order: 7,
   sidebar_title: 'Table of Contents' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:list-view' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: bn([

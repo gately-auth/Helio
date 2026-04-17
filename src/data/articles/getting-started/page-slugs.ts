@@ -9,7 +9,7 @@ export const pageSlugsArticle = {
   is_published: true,
   display_order: 5,
   sidebar_title: 'Page Slugs & URLs' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:link-01' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: bn([

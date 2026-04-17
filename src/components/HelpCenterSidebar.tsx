@@ -305,9 +305,9 @@ export function HelpCenterSidebar({
                     >
                       {method ? (
                         <SidebarMethodBadge method={method} />
-                      ) : article.icon ? (
-                        <Icon icon={article.icon} className="h-4 w-4 flex-shrink-0 opacity-70" />
-                      ) : null}
+                      ) : (
+                        <Icon icon={article.icon || 'hugeicons:file-02'} className="h-[18px] w-[18px] flex-shrink-0 opacity-70" />
+                      )}
                       <span className="truncate">{displayTitle}</span>
                     </motion.a>
                   );
@@ -352,10 +352,16 @@ export function HelpCenterSidebar({
                 e.preventDefault();
                 onCategorySelect?.(category.id);
               }}
-              className="flex-1 flex items-center gap-2 py-1.5 text-sm font-medium text-left min-w-0 uppercase"
-              style={{ color: config.primary_color }}
+              className={cn(
+                'flex-1 flex items-center gap-2 py-1.5 text-sm font-medium text-left min-w-0 uppercase',
+                isSelected && !selectedArticle
+                  ? ''
+                  : isDark
+                  ? 'text-zinc-400 hover:text-zinc-300'
+                  : 'text-zinc-600 hover:text-zinc-700'
+              )}
+              style={isSelected && !selectedArticle ? { color: config.primary_color } : {}}
             >
-              {renderCategoryIcon(category.icon, 'md')}
               <span className="truncate">{category.name}</span>
             </button>
           </div>
@@ -395,9 +401,9 @@ export function HelpCenterSidebar({
                 >
                   {method ? (
                     <SidebarMethodBadge method={method} />
-                  ) : article.icon ? (
-                    <Icon icon={article.icon} className="h-4 w-4 flex-shrink-0 opacity-70" />
-                  ) : null}
+                  ) : (
+                    <Icon icon={article.icon || 'hugeicons:file-02'} className="h-[18px] w-[18px] flex-shrink-0 opacity-70" />
+                  )}
                   <span className="truncate">{displayTitle}</span>
                 </motion.a>
               );
@@ -481,21 +487,36 @@ export function HelpCenterSidebar({
         {headerLinks.length > 0 && (
           <div className="border-b py-4 mb-4 border-border/50">
             <div className="space-y-1">
-              {headerLinks.map((link: any, index: number) => (
-                <a
-                  key={index}
-                  href={link.url}
-                  target={link.url.startsWith('http') ? '_blank' : undefined}
-                  rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className={cn(
-                    'flex items-center gap-3 py-2.5 text-sm font-medium transition-colors',
-                    isDark ? 'text-zinc-300 hover:text-zinc-100' : 'text-zinc-700 hover:text-zinc-900'
-                  )}
-                >
-                  <Icon icon={link.icon || 'hugeicons:link-01'} className="h-4 w-4 text-muted-foreground" />
-                  <span className="flex-1 truncate">{link.label}</span>
-                </a>
-              ))}
+              {headerLinks.map((link: any, index: number) => {
+                // Use different icons for each link position
+                const defaultIcons = [
+                  'hugeicons:github',
+                  'hugeicons:clock-03',
+                  'hugeicons:checkmark-circle-02'
+                ];
+                const iconToUse = link.icon || defaultIcons[index] || 'hugeicons:link-01';
+                
+                return (
+                  <a
+                    key={index}
+                    href={link.url}
+                    target={link.url.startsWith('http') ? '_blank' : undefined}
+                    rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className={cn(
+                      'flex items-center gap-3 py-2.5 text-sm font-medium transition-colors rounded-lg px-2',
+                      isDark ? 'text-zinc-300 hover:text-zinc-100 hover:bg-zinc-800/50' : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100/50'
+                    )}
+                  >
+                    <div className={cn(
+                      'flex items-center justify-center h-8 w-8 rounded-md border flex-shrink-0',
+                      isDark ? 'border-zinc-700/60 bg-zinc-800/40' : 'border-zinc-200/80 bg-zinc-50/40'
+                    )}>
+                      <Icon icon={iconToUse} className="h-4 w-4" />
+                    </div>
+                    <span className="flex-1 truncate">{link.label}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}

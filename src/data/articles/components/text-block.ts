@@ -9,7 +9,7 @@ export const textBlockArticle = {
   is_published: true,
   display_order: 3,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:text' as string | null,
   created_at: '2024-01-12T00:00:00Z',
   updated_at: '2024-01-12T00:00:00Z',
   content: bn([

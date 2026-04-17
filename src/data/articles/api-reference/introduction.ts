@@ -9,7 +9,7 @@ export const apiIntroductionArticle = {
   is_published: true,
   display_order: 1,
   sidebar_title: null as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:book-open-01' as string | null,
   created_at: '2024-01-30T00:00:00Z',
   updated_at: '2024-01-30T00:00:00Z',
   content: bn([

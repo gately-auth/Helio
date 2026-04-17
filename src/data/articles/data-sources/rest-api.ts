@@ -7,7 +7,7 @@ export const restApiArticle = {
   is_published: true,
   display_order: 4,
   sidebar_title: 'REST API' as string | null,
-  icon: null as string | null,
+  icon: 'hugeicons:api' as string | null,
   created_at: '2026-04-01T00:00:00Z',
   updated_at: '2026-04-01T00:00:00Z',
   content: `

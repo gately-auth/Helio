@@ -55,13 +55,7 @@ import { mdxSupportArticle } from './articles/getting-started/mdx-support';
 
 // ─── Articles: Template Components ───────────────────────────────────────────
 import { componentsOverviewArticle } from './articles/components/overview';
-import { heroBlockArticle } from './articles/components/hero-block';
-import { textBlockArticle } from './articles/components/text-block';
-import { codeBlockArticle } from './articles/components/code-block';
 import { ctaBlockArticle } from './articles/components/cta-block';
-import { faqBlockArticle } from './articles/components/faq-block';
-import { sidebarBlockArticle } from './articles/components/sidebar-block';
-import { searchBlockArticle } from './articles/components/search-block';
 import { calloutArticle } from './articles/components/callout';
 import { accordionBlockArticle } from './articles/components/accordion-block';
 import { tabsBlockArticle } from './articles/components/tabs-block';
@@ -140,13 +134,7 @@ export const articles = [
   mdxSupportArticle,
   // Components
   componentsOverviewArticle,
-  heroBlockArticle,
-  textBlockArticle,
-  codeBlockArticle,
   ctaBlockArticle,
-  faqBlockArticle,
-  sidebarBlockArticle,
-  searchBlockArticle,
   calloutArticle,
   accordionBlockArticle,
   tabsBlockArticle,

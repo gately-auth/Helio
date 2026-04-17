@@ -4,6 +4,17 @@
  */
 import { createReactBlockSpec } from '@blocknote/react';
 import { defaultProps } from '@blocknote/core';
+import { useState, useRef, useEffect } from 'react';
+
+// Prism type declaration
+declare global {
+  interface Window {
+    Prism?: {
+      highlightAll: () => void;
+      highlightElement: (element: Element) => void;
+    };
+  }
+}
 
 // ─── Callout ─────────────────────────────────────────────────────────────────
 
@@ -178,6 +189,14 @@ export const stepsBlockSpec = createReactBlockSpec(
       const num   = stepNumber ?? 1;
       const title = String(stepTitle ?? '');
       const body  = String(stepBody ?? '');
+      const codeRef = useRef<HTMLElement>(null);
+
+      // Apply syntax highlighting to code block
+      useEffect(() => {
+        if (codeRef.current && window.Prism && codeContent) {
+          window.Prism.highlightElement(codeRef.current);
+        }
+      }, [codeContent]);
 
       const calloutStyle = calloutType ? (CALLOUT_STYLES[String(calloutType)] || CALLOUT_STYLES.info) : null;
 
@@ -224,13 +243,17 @@ export const stepsBlockSpec = createReactBlockSpec(
 
             {/* Optional code block */}
             {codeContent && (
-              <div className="mt-3 rounded-xl overflow-hidden" style={{ border: '1px solid var(--code-block-border, hsl(0 0% 15%))' }}>
+              <div 
+                className="mt-3 rounded-xl overflow-hidden code-block-wrapper" 
+                data-blocknote-codeblock="true"
+                style={{ border: '1px solid var(--code-block-border, hsl(0 0% 15%))' }}
+              >
                 <div className="flex items-center justify-between px-3 py-1.5" style={{
                   backgroundColor: 'var(--code-block-header-bg, hsl(0 0% 9%))',
                   borderBottom: '1px solid var(--code-block-border, hsl(0 0% 15%))',
                 }}>
                   <span className="text-[10px] font-mono font-semibold uppercase tracking-widest" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                    {codeLanguage || 'code'}
+                    {codeLanguage || 'plaintext'}
                   </span>
                   <button
                     type="button"
@@ -255,14 +278,22 @@ export const stepsBlockSpec = createReactBlockSpec(
                 <pre style={{
                   margin: 0,
                   padding: '0.75rem 1rem',
-                  fontSize: '0.75rem',
-                  lineHeight: '1.6',
+                  fontSize: '0.8125rem',
+                  lineHeight: 1.75,
                   overflowX: 'auto',
                   backgroundColor: 'var(--code-block-bg, hsl(0 0% 7%))',
                   color: 'var(--foreground)',
                   fontFamily: "'Geist Mono', ui-monospace, monospace",
+                  whiteSpace: 'pre-wrap',
+                  wordWrap: 'break-word',
                 }}>
-                  {String(codeContent)}
+                  <code 
+                    ref={codeRef}
+                    className={codeLanguage ? `language-${codeLanguage}` : ''}
+                    style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}
+                  >
+                    {String(codeContent)}
+                  </code>
                 </pre>
               </div>
             )}
@@ -303,8 +334,6 @@ export const stepsBlockSpec = createReactBlockSpec(
 )();
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
-
-import { useState } from 'react';
 
 export const tabsBlockSpec = createReactBlockSpec(
   {
@@ -386,6 +415,147 @@ export const iconBlockSpec = createReactBlockSpec(
   }
 )();
 
+// ─── Code Block ───────────────────────────────────────────────────────────────
+
+export const codeBlockSpec = createReactBlockSpec(
+  {
+    type: 'codeBlock' as const,
+    propSchema: {
+      ...defaultProps,
+      language: { default: '' },
+    },
+    content: 'inline',
+  },
+  {
+    render: ({ block, contentRef }) => {
+      const language = (block.props.language as string) || '';
+      const [copied, setCopied] = useState(false);
+      const codeRef = useRef<HTMLElement | null>(null);
+
+      const handleCopy = async (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const code = codeRef.current?.textContent || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        } catch (err) {
+          console.error('Failed to copy code:', err);
+        }
+      };
+
+      // Combine refs
+      const setRefs = (node: HTMLElement | null) => {
+        codeRef.current = node;
+        contentRef(node);
+      };
+
+      return (
+        <>
+          <style>{`
+            @font-face {
+              font-family: 'Geist Mono';
+              src: url('/Geist_Mono/GeistMono-VariableFont_wght.ttf') format('truetype-variations');
+              font-weight: 100 900;
+              font-style: normal;
+              font-display: swap;
+            }
+            .custom-code-block-mono {
+              font-family: 'Geist Mono', ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+            }
+          `}</style>
+          <div 
+            className="code-block-wrapper" 
+            data-blocknote-codeblock="true"
+            style={{
+              position: 'relative',
+              margin: '1.25rem 0',
+              width: '100%',
+              borderRadius: '0.75rem',
+              overflow: 'hidden',
+              border: '1px solid var(--code-block-border, hsl(0 0% 15%))',
+            }}
+          >
+            {/* Header bar */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '0.5rem 1rem',
+              background: 'var(--code-block-header-bg, hsl(0 0% 9%))',
+              borderBottom: '1px solid var(--code-block-border, hsl(0 0% 15%))',
+              minHeight: '2.25rem',
+            }}>
+              <span className="custom-code-block-mono" style={{
+                fontSize: '0.6875rem',
+                fontWeight: 600,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: 'hsl(var(--muted-foreground))',
+              }}>
+                {language || 'plaintext'}
+              </span>
+              <button
+                type="button"
+                onClick={handleCopy}
+                onMouseDown={(e) => e.preventDefault()}
+                className="custom-code-block-mono"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.375rem',
+                  padding: '0.25rem 0.625rem',
+                  background: 'transparent',
+                  border: '1px solid hsl(var(--border))',
+                  borderRadius: '0.375rem',
+                  cursor: 'pointer',
+                  fontSize: '0.6875rem',
+                  fontWeight: 500,
+                  color: 'hsl(var(--muted-foreground))',
+                  transition: 'background 0.15s, color 0.15s',
+                }}
+              >
+                {copied ? (
+                  <>
+                    <iconify-icon icon="hugeicons:checkmark-circle-01" width="12" height="12" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <iconify-icon icon="hugeicons:copy-01" width="12" height="12" />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Code content */}
+            <pre 
+              className="custom-code-block-mono" 
+              style={{
+                margin: 0,
+                padding: '1rem 1.25rem',
+                background: 'var(--code-block-bg, hsl(0 0% 7%))',
+                color: 'var(--foreground)',
+                fontSize: '0.8125rem',
+                lineHeight: 1.75,
+                overflow: 'auto',
+                maxHeight: '400px',
+                whiteSpace: 'pre-wrap',
+                wordWrap: 'break-word',
+                wordBreak: 'normal',
+              }}
+            >
+              <code ref={setRefs} className={language ? `language-${language}` : ''} style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }} />
+            </pre>
+          </div>
+        </>
+      );
+    },
+  }
+)();
+
 // ─── Code Group ───────────────────────────────────────────────────────────────
 
 export const codeGroupBlockSpec = createReactBlockSpec(
@@ -403,8 +573,19 @@ export const codeGroupBlockSpec = createReactBlockSpec(
     render: ({ block }) => {
       const tabs = (block.props.tabs as Array<{ label: string; language: string; code: string }>) || [];
       const [activeTab, setActiveTab] = useState(0);
+      const codeRef = useRef<HTMLElement>(null);
+      
+      // Apply syntax highlighting when tab changes
+      useEffect(() => {
+        if (codeRef.current && window.Prism) {
+          window.Prism.highlightElement(codeRef.current);
+        }
+      }, [activeTab]);
       
       if (tabs.length === 0) return null;
+
+      const currentTab = tabs[activeTab];
+      const language = currentTab?.language || '';
 
       return (
         <>
@@ -453,7 +634,7 @@ export const codeGroupBlockSpec = createReactBlockSpec(
               {/* Copy button */}
               <button
                 type="button"
-                onClick={() => navigator.clipboard?.writeText(tabs[activeTab]?.code || '')}
+                onClick={() => navigator.clipboard?.writeText(currentTab?.code || '')}
                 className="code-group-mono flex items-center gap-1.5 mr-2 px-2.5 py-1 rounded text-xs font-medium transition-colors"
                 style={{
                   border: '1px solid hsl(var(--border))',
@@ -468,12 +649,26 @@ export const codeGroupBlockSpec = createReactBlockSpec(
             </div>
 
             {/* Code */}
-            <pre className="p-4 text-xs code-group-mono overflow-x-auto leading-relaxed max-h-[400px] overflow-y-auto m-0" style={{
+            <pre className="code-group-mono m-0" style={{
+              padding: '1rem 1.25rem',
               backgroundColor: 'var(--code-block-bg, hsl(0 0% 7%))',
               color: 'var(--foreground)',
               borderRadius: 0,
+              fontSize: '0.8125rem',
+              lineHeight: 1.75,
+              maxHeight: '400px',
+              overflowY: 'auto',
+              overflowX: 'auto',
+              whiteSpace: 'pre-wrap',
+              wordWrap: 'break-word',
             }}>
-              {tabs[activeTab]?.code}
+              <code 
+                ref={codeRef}
+                className={language ? `language-${language}` : ''}
+                style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}
+              >
+                {currentTab?.code}
+              </code>
             </pre>
           </div>
         </>
