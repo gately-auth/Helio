@@ -1,0 +1,21 @@
+{
+  "name": "create-helio-next",
+  "version": "1.1.0",
+  "description": "Helio 1.1 — Help Center & Documentation Template built with Next.js",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "create-helio-next": "./index.mjs"
+  },
+  "scripts": {
+    "build-template": "node build-template.mjs"
+  },
+  "keywords": [
+    "helio",
+    "help-center",
+    "documentation",
+    "nextjs",
+    "template"
+  ],
+  "license": "MIT"
+}

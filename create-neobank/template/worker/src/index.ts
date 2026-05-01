@@ -1,70 +1,87 @@
 /**
- * NeoBank Cloudflare Worker
- * Hono-based REST API backed by D1 (SQLite) and Workers AI
+ * HelioChat Cloudflare Worker
+ * Streams AI responses using Workers AI (Llama, Mistral, etc.)
  */
 
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
-import { prettyJSON } from 'hono/pretty-json';
-import { authRoutes } from './routes/auth';
-import { accountRoutes } from './routes/account';
-import { transactionRoutes } from './routes/transactions';
-import { cardRoutes } from './routes/cards';
-import { insightRoutes } from './routes/insights';
-import { aiRoutes } from './routes/ai';
-import { authMiddleware } from './middleware/auth';
 
 export type Env = {
-  DB: D1Database;
   AI: Ai;
-  SESSIONS: KVNamespace;
-  JWT_SECRET: string;
-  ENVIRONMENT: string;
 };
 
 const app = new Hono<{ Bindings: Env }>();
 
-// ─── Global Middleware ────────────────────────────────────────────────────────
-
 app.use('*', logger());
-app.use('*', prettyJSON());
 app.use('*', cors({
-  origin: ['http://localhost:8081', 'http://localhost:19006', 'exp://localhost:8081'],
-  allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowHeaders: ['Content-Type', 'Authorization'],
-  credentials: true,
+  origin: ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:4321'],
+  allowMethods: ['GET', 'POST', 'OPTIONS'],
+  allowHeaders: ['Content-Type'],
 }));
 
-// ─── Health Check ─────────────────────────────────────────────────────────────
+// ─── Health ───────────────────────────────────────────────────────────────────
 
-app.get('/', (c) => c.json({ status: 'ok', service: 'NeoBank API', version: '1.0.0' }));
-app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOString() }));
+app.get('/', c => c.json({ status: 'ok', service: 'HelioChat API' }));
 
-// ─── Public Routes ────────────────────────────────────────────────────────────
+// ─── GET /models ──────────────────────────────────────────────────────────────
 
-app.route('/auth', authRoutes);
+app.get('/models', c => c.json([
+  { id: '@cf/meta/llama-3.1-8b-instruct',              name: 'Llama 3.1 8B' },
+  { id: '@cf/meta/llama-3.2-11b-vision-instruct',      name: 'Llama 3.2 11B' },
+  { id: '@cf/mistral/mistral-7b-instruct-v0.1',        name: 'Mistral 7B' },
+  { id: '@cf/google/gemma-7b-it-lora',                 name: 'Gemma 7B' },
+  { id: '@hf/thebloke/deepseek-coder-6.7b-instruct-awq', name: 'DeepSeek Coder 6.7B' },
+]));
 
-// ─── Protected Routes ─────────────────────────────────────────────────────────
+// ─── POST /chat ───────────────────────────────────────────────────────────────
 
-app.use('/account/*', authMiddleware);
-app.use('/transactions/*', authMiddleware);
-app.use('/cards/*', authMiddleware);
-app.use('/insights/*', authMiddleware);
-app.use('/ai/*', authMiddleware);
+app.post('/chat', async (c) => {
+  const { messages, model, system } = await c.req.json<{
+    messages: { role: string; content: string }[];
+    model?: string;
+    system?: string;
+  }>();
 
-app.route('/account', accountRoutes);
-app.route('/transactions', transactionRoutes);
-app.route('/cards', cardRoutes);
-app.route('/insights', insightRoutes);
-app.route('/ai', aiRoutes);
+  if (!messages?.length) {
+    return c.json({ error: 'messages array is required' }, 400);
+  }
 
-// ─── 404 ─────────────────────────────────────────────────────────────────────
+  const selectedModel = model ?? '@cf/meta/llama-3.1-8b-instruct';
 
-app.notFound((c) => c.json({ error: 'Not found' }, 404));
-app.onError((err, c) => {
-  console.error(err);
-  return c.json({ error: err.message ?? 'Internal server error' }, 500);
+  // Build message list with optional system prompt
+  const fullMessages = [
+    {
+      role: 'system',
+      content: system ?? 'You are a helpful, concise AI assistant. Format code in markdown code blocks.',
+    },
+    ...messages.slice(-20), // Keep last 20 messages for context
+  ];
+
+  try {
+    // Stream response using Workers AI
+    const stream = await c.env.AI.run(selectedModel as any, {
+      messages: fullMessages,
+      stream: true,
+      max_tokens: 1024,
+    });
+
+    // Return SSE stream
+    return new Response(stream as ReadableStream, {
+      headers: {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+        'Access-Control-Allow-Origin': '*',
+      },
+    });
+  } catch (err: any) {
+    console.error('AI error:', err);
+    return c.json({ error: err.message ?? 'AI request failed' }, 500);
+  }
 });
+
+app.notFound(c => c.json({ error: 'Not found' }, 404));
+app.onError((err, c) => c.json({ error: err.message }, 500));
 
 export default app;
