@@ -1,0 +1,35 @@
+name = "neobank-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ─── D1 Database ─────────────────────────────────────────────────────────────
+# Run: wrangler d1 create neobank-db
+# Then update the database_id below with the output.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "neobank-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# ─── Workers AI ──────────────────────────────────────────────────────────────
+[ai]
+binding = "AI"
+
+# ─── KV (session cache) ──────────────────────────────────────────────────────
+# Run: wrangler kv namespace create neobank-sessions
+# Then update the id below.
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# ─── Environment Variables ───────────────────────────────────────────────────
+[vars]
+ENVIRONMENT = "development"
+# JWT_SECRET is set via: wrangler secret put JWT_SECRET
+
+# ─── Local Dev ───────────────────────────────────────────────────────────────
+[dev]
+port = 8787
+local_protocol = "http"

@@ -1,0 +1,17 @@
+{
+  "name": "neobank",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:worker\" \"npm run dev:app\"",
+    "dev:worker": "npm --prefix worker run dev",
+    "dev:app": "npm --prefix app run start",
+    "install:all": "npm --prefix app install --legacy-peer-deps && npm --prefix worker install",
+    "db:migrate": "npm --prefix worker run db:migrate",
+    "db:seed": "npm --prefix worker run db:seed",
+    "deploy:worker": "npm --prefix worker run deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

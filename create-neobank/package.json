@@ -1,0 +1,49 @@
+{
+  "name": "create-neobank",
+  "version": "1.0.0",
+  "description": "Create a new NeoBank AI-powered mobile banking app in seconds — powered by Expo, Cloudflare D1, and Workers AI",
+  "type": "module",
+  "bin": {
+    "create-neobank": "./index.mjs"
+  },
+  "scripts": {
+    "build": "node build-template.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "index.mjs",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "neobank",
+    "banking",
+    "fintech",
+    "expo",
+    "react-native",
+    "cloudflare",
+    "d1",
+    "workers-ai",
+    "template",
+    "mobile",
+    "ai"
+  ],
+  "author": "Gately <hello@usegately.com> (https://usegately.com)",
+  "license": "MIT",
+  "homepage": "https://usegately.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usegately/create-neobank.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usegately/create-neobank/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "kleur": "^4.1.5",
+    "prompts": "^2.4.2"
+  }
+}

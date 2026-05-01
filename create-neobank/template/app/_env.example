@@ -1,0 +1,8 @@
+# NeoBank App Environment Variables
+# Copy this file to .env and fill in your values
+
+# Cloudflare Worker URL (local dev)
+EXPO_PUBLIC_API_URL=http://localhost:8787
+
+# Cloudflare Worker URL (production)
+# EXPO_PUBLIC_API_URL=https://neobank-worker.your-subdomain.workers.dev

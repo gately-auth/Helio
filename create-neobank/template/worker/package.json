@@ -1,0 +1,24 @@
+{
+  "name": "neobank-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 execute neobank-db --file=./schema.sql",
+    "db:seed": "wrangler d1 execute neobank-db --file=./seed.sql",
+    "db:migrate:remote": "wrangler d1 execute neobank-db --remote --file=./schema.sql",
+    "db:seed:remote": "wrangler d1 execute neobank-db --remote --file=./seed.sql"
+  },
+  "dependencies": {
+    "hono": "^4.6.3",
+    "hono-openapi": "^0.4.6",
+    "jose": "^5.9.6",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^3.91.0"
+  }
+}

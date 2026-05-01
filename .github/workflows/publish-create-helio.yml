@@ -1,0 +1,86 @@
+name: Publish create-helio
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version bump type'
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+  push:
+    tags:
+      - 'create-helio-v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          registry-url: 'https://registry.npmjs.org'
+      
+      - name: Install dependencies
+        working-directory: create-helio
+        run: npm install
+      
+      - name: Sync and build template
+        run: npm run build
+        working-directory: create-helio
+      
+      - name: Bump version
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: create-helio
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          npm version ${{ github.event.inputs.version }}
+          VERSION=$(node -p "require('./package.json').version")
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+      
+      - name: Publish to npm
+        working-directory: create-helio
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      
+      - name: Create GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: create-helio-v${{ env.VERSION }}
+          release_name: create-helio v${{ env.VERSION }}
+          body: |
+            ## create-helio v${{ env.VERSION }}
+            
+            Create a new Helio help center with:
+            ```bash
+            npm create helio@latest
+            ```
+            
+            See [CHANGELOG.md](https://github.com/usegately/helio/blob/main/CHANGELOG.md) for details.
+          draft: false
+          prerelease: false
+      
+      - name: Commit version bump
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git add create-helio/package.json
+          git commit -m "chore: bump create-helio to v${{ env.VERSION }}"
+          git push
