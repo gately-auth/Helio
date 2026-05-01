@@ -10,7 +10,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "neobank-db"
-database_id = "YOUR_D1_DATABASE_ID"
+database_id = "478ea96b-6290-41a0-a0b9-449f34273e86"
 
 # ─── Workers AI ──────────────────────────────────────────────────────────────
 [ai]
