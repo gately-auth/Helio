@@ -3,7 +3,9 @@
  * No backend needed for persistence — sessions live in the browser.
  */
 
-import type { ChatSession, Message } from './api';
+import type { ChatSession, Message, Attachment } from './api';
+
+export type { Attachment };
 
 const KEY = 'heliochat_sessions';
 
@@ -46,8 +48,8 @@ export function newSession(model: string): ChatSession {
   };
 }
 
-export function newMessage(role: 'user' | 'assistant', content: string): Message {
-  return { id: crypto.randomUUID(), role, content, createdAt: new Date() };
+export function newMessage(role: 'user' | 'assistant', content: string, attachments?: import('./api').Attachment[]): Message {
+  return { id: crypto.randomUUID(), role, content, attachments, createdAt: new Date() };
 }
 
 /** Auto-title a session from its first user message */

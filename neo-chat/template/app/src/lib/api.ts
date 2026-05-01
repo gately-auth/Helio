@@ -1,9 +1,19 @@
-const BASE = import.meta.env.VITE_API_URL ?? '/api';
+const BASE = import.meta.env.VITE_API_URL ?? 'https://heliochat-worker.khay.workers.dev';
+
+export interface Attachment {
+  id: string;
+  name: string;
+  type: 'image' | 'file';
+  mimeType: string;
+  dataUrl: string;   // base64 data URL for preview / sending
+  size: number;
+}
 
 export interface Message {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  attachments?: Attachment[];
   createdAt: Date;
 }
 
@@ -22,15 +32,21 @@ export async function streamChat(
   onChunk: (text: string) => void,
   signal?: AbortSignal
 ): Promise<void> {
-  const res = await fetch(`${BASE}/chat`, {
+  // System prompt from settings (optional)
+  const system = localStorage.getItem('heliochat_system_prompt') || undefined;
+
+  // Always use the env-configured URL — never the stale localStorage value
+  const url = `${BASE}/chat`;
+
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages, model }),
+    body: JSON.stringify({ messages, model, system }),
     signal,
   });
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: 'Request failed' }));
+    const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
     throw new Error((err as any).error ?? `HTTP ${res.status}`);
   }
 
@@ -38,16 +54,49 @@ export async function streamChat(
   if (!reader) throw new Error('No response body');
 
   const decoder = new TextDecoder();
+  let buffer = '';
+
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    const chunk = decoder.decode(value, { stream: true });
-    // Parse SSE lines: "data: <text>\n\n"
-    for (const line of chunk.split('\n')) {
-      if (line.startsWith('data: ')) {
-        const text = line.slice(6);
-        if (text === '[DONE]') return;
-        onChunk(text);
+
+    buffer += decoder.decode(value, { stream: true });
+
+    // Process all complete SSE lines in the buffer
+    const lines = buffer.split('\n');
+    // Keep the last (potentially incomplete) line in the buffer
+    buffer = lines.pop() ?? '';
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith('data:')) continue;
+
+      const data = trimmed.slice(5).trim();
+      if (!data || data === '[DONE]') continue;
+
+      // Workers AI sends JSON: {"response":"token"} or {"p":"..."}
+      try {
+        const parsed = JSON.parse(data);
+        // Main token field
+        const token = parsed.response ?? parsed.token ?? parsed.text ?? parsed.p ?? '';
+        if (token) onChunk(token);
+      } catch {
+        // Fallback: treat as plain text (shouldn't happen with Workers AI)
+        if (data) onChunk(data);
+      }
+    }
+  }
+
+  // Flush any remaining buffer content
+  if (buffer.trim().startsWith('data:')) {
+    const data = buffer.trim().slice(5).trim();
+    if (data && data !== '[DONE]') {
+      try {
+        const parsed = JSON.parse(data);
+        const token = parsed.response ?? parsed.token ?? parsed.text ?? '';
+        if (token) onChunk(token);
+      } catch {
+        if (data) onChunk(data);
       }
     }
   }

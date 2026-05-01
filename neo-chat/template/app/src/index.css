@@ -5,18 +5,79 @@
 @layer base {
   * { box-sizing: border-box; }
 
-  body {
-    @apply bg-zinc-950 text-zinc-100 font-sans antialiased;
+  html, body {
+    background-color: var(--surface-base);
+    color: var(--content-primary);
     margin: 0;
+    height: 100%;
+    /* Geist Mono everywhere */
+    font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { @apply bg-transparent; }
-  ::-webkit-scrollbar-thumb { @apply bg-zinc-700 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-zinc-500; }
+  body {
+    @apply antialiased;
+  }
+
+  /* All text elements inherit Geist Mono */
+  *, *::before, *::after {
+    font-family: inherit;
+  }
+
+  /* Headings — uppercase + wider tracking */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Inputs & textareas inherit too */
+  input, textarea, select, button {
+    font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* ── Scrollbars ─────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--surface-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--content-muted);
+  }
 }
 
 @layer utilities {
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe  { padding-top:    env(safe-area-inset-top,    0px); }
+
+  /* Geist Mono helpers */
+  .font-geist {
+    font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  }
+  .font-geist-upper {
+    font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Adaptive primary button — white on dark, black on light */
+  .btn-primary {
+    background-color: var(--brand);
+    color: var(--brand-fg);
+  }
+  .btn-primary:hover {
+    background-color: var(--brand-hover);
+  }
+}
+
+/* Placeholder colour */
+textarea::placeholder,
+input::placeholder {
+  color: var(--content-muted);
+  opacity: 1;
+  font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
 }

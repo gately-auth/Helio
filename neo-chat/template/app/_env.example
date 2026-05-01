@@ -1,2 +1,6 @@
-# HelioChat App — copy this to .env
-VITE_API_URL=http://localhost:8787
+# NeoChat App — copy this to .env
+# Local dev (worker running via wrangler dev)
+# VITE_API_URL=http://localhost:8787
+
+# Production (deployed Cloudflare Worker)
+VITE_API_URL=https://heliochat-worker.khay.workers.dev

@@ -1,87 +1,113 @@
 /**
- * HelioChat Cloudflare Worker
- * Streams AI responses using Workers AI (Llama, Mistral, etc.)
+ * NeoChat Cloudflare Worker
+ * Streams AI responses using Workers AI
  */
 
 import { Hono } from 'hono';
-import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 
-export type Env = {
-  AI: Ai;
+export type Env = { AI: Ai };
+
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin':  '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
 const app = new Hono<{ Bindings: Env }>();
 
 app.use('*', logger());
-app.use('*', cors({
-  origin: ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:4321'],
-  allowMethods: ['GET', 'POST', 'OPTIONS'],
-  allowHeaders: ['Content-Type'],
-}));
 
-// ─── Health ───────────────────────────────────────────────────────────────────
+// Handle preflight for every route
+app.options('*', c => new Response(null, { status: 204, headers: CORS_HEADERS }));
 
-app.get('/', c => c.json({ status: 'ok', service: 'HelioChat API' }));
+// ── Health ────────────────────────────────────────────────────────────────────
+app.get('/', c => {
+  return new Response(JSON.stringify({ status: 'ok', service: 'NeoChat API' }), {
+    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+  });
+});
 
-// ─── GET /models ──────────────────────────────────────────────────────────────
+// ── GET /models ───────────────────────────────────────────────────────────────
+app.get('/models', c => {
+  const models = [
+    { id: '@cf/meta/llama-3.1-8b-instruct',                name: 'Llama 3.1 8B' },
+    { id: '@cf/meta/llama-3.2-11b-vision-instruct',        name: 'Llama 3.2 11B' },
+    { id: '@cf/mistral/mistral-7b-instruct-v0.1',          name: 'Mistral 7B' },
+    { id: '@cf/google/gemma-7b-it-lora',                   name: 'Gemma 7B' },
+    { id: '@hf/thebloke/deepseek-coder-6.7b-instruct-awq', name: 'DeepSeek Coder 6.7B' },
+  ];
+  return new Response(JSON.stringify(models), {
+    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+  });
+});
 
-app.get('/models', c => c.json([
-  { id: '@cf/meta/llama-3.1-8b-instruct',              name: 'Llama 3.1 8B' },
-  { id: '@cf/meta/llama-3.2-11b-vision-instruct',      name: 'Llama 3.2 11B' },
-  { id: '@cf/mistral/mistral-7b-instruct-v0.1',        name: 'Mistral 7B' },
-  { id: '@cf/google/gemma-7b-it-lora',                 name: 'Gemma 7B' },
-  { id: '@hf/thebloke/deepseek-coder-6.7b-instruct-awq', name: 'DeepSeek Coder 6.7B' },
-]));
-
-// ─── POST /chat ───────────────────────────────────────────────────────────────
-
+// ── POST /chat ────────────────────────────────────────────────────────────────
 app.post('/chat', async (c) => {
-  const { messages, model, system } = await c.req.json<{
-    messages: { role: string; content: string }[];
+  let body: {
+    messages?: { role: string; content: string }[];
     model?: string;
     system?: string;
-  }>();
+  };
 
-  if (!messages?.length) {
-    return c.json({ error: 'messages array is required' }, 400);
+  try {
+    body = await c.req.json();
+  } catch {
+    return new Response(JSON.stringify({ error: 'Invalid JSON body' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+    });
   }
 
-  const selectedModel = model ?? '@cf/meta/llama-3.1-8b-instruct';
+  const { messages, model, system } = body;
 
-  // Build message list with optional system prompt
-  const fullMessages = [
-    {
-      role: 'system',
-      content: system ?? 'You are a helpful, concise AI assistant. Format code in markdown code blocks.',
-    },
-    ...messages.slice(-20), // Keep last 20 messages for context
+  if (!messages?.length) {
+    return new Response(JSON.stringify({ error: 'messages array is required' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+    });
+  }
+
+  const selectedModel = (model ?? '@cf/meta/llama-3.1-8b-instruct') as any;
+
+  const systemContent = system?.trim() ||
+    'You are a helpful, concise AI assistant. Format code in markdown code blocks with the language specified.';
+
+  const fullMessages: { role: string; content: string }[] = [
+    { role: 'system', content: systemContent },
+    ...messages.slice(-20),
   ];
 
   try {
-    // Stream response using Workers AI
-    const stream = await c.env.AI.run(selectedModel as any, {
-      messages: fullMessages,
+    const aiStream = await c.env.AI.run(selectedModel, {
+      messages: fullMessages as any,
       stream: true,
-      max_tokens: 1024,
-    });
+      max_tokens: 2048,
+    }) as ReadableStream;
 
-    // Return SSE stream
-    return new Response(stream as ReadableStream, {
+    return new Response(aiStream, {
       headers: {
-        'Content-Type': 'text/event-stream',
-        'Cache-Control': 'no-cache',
-        'Connection': 'keep-alive',
-        'Access-Control-Allow-Origin': '*',
+        'Content-Type':  'text/event-stream',
+        'Cache-Control': 'no-cache, no-transform',
+        'Connection':    'keep-alive',
+        'X-Accel-Buffering': 'no',
+        ...CORS_HEADERS,
       },
     });
   } catch (err: any) {
-    console.error('AI error:', err);
-    return c.json({ error: err.message ?? 'AI request failed' }, 500);
+    console.error('Workers AI error:', err);
+    return new Response(JSON.stringify({ error: err?.message ?? 'AI request failed' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+    });
   }
 });
 
-app.notFound(c => c.json({ error: 'Not found' }, 404));
-app.onError((err, c) => c.json({ error: err.message }, 500));
+app.notFound(c =>
+  new Response(JSON.stringify({ error: 'Not found' }), {
+    status: 404,
+    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+  })
+);
 
 export default app;
