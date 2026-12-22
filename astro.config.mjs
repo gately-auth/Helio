@@ -42,6 +42,38 @@ export default defineConfig({
         '@': '/src',
       }
     },
+    // Pre-bundle client-only and dynamically imported packages up front.
+    // Without this, Vite discovers them on the first page visit, re-optimizes,
+    // and the client:only islands fail to load ("504 Outdated Optimize Dep"),
+    // leaving the page blank until a reload.
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'webfontloader',
+        'framer-motion',
+        'lucide-react',
+        'react-markdown',
+        'remark-gfm',
+        'clsx',
+        'tailwind-merge',
+        'class-variance-authority',
+        '@iconify/react',
+        '@radix-ui/react-accordion',
+        '@radix-ui/react-dropdown-menu',
+        '@radix-ui/react-popover',
+        '@radix-ui/react-scroll-area',
+        '@radix-ui/react-slot',
+        '@radix-ui/react-tabs',
+        '@radix-ui/react-tooltip',
+        '@blocknote/core',
+        '@blocknote/react',
+        '@blocknote/shadcn',
+        '@blocknote/xl-multi-column',
+        '@scalar/api-reference',
+      ],
+    },
     logLevel: 'error',
     server: {
       hmr: {

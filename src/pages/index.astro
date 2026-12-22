@@ -7,6 +7,7 @@ export const prerender = false;
 import { getArticles, getCategories, getHelpCenterConfig, getFaqs, getFolders } from '../lib/localData';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HelpCenterHome from '../components/HelpCenterHome';
+import { SkeletonLoader } from '../components/SkeletonLoader';
 
 const [articles, categories, faqs, config, folders] = await Promise.all([
   getArticles(),
@@ -41,5 +42,7 @@ const defaultFolder = folders.find((f: any) => f.is_default) || folders[0] || nu
     faqs={faqs}
     projectId={projectId}
     initialFolderId={defaultFolder?.id}
-  />
+  >
+    <SkeletonLoader slot="fallback" isDark={config.theme_mode === 'dark'} />
+  </HelpCenterHome>
 </BaseLayout>

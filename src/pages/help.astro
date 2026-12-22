@@ -4,11 +4,13 @@ export const prerender = false;
 import { getArticles, getCategories, getHelpCenterConfig, getFaqs, getFolders } from '../lib/localData';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HelpCenterHome from '../components/HelpCenterHome';
+import { SkeletonLoader } from '../components/SkeletonLoader';
 
 const [articles, categories, faqs, config, folders] = await Promise.all([
   getArticles(), getCategories(), getFaqs(), getHelpCenterConfig(), getFolders(),
 ]);
 const projectId = 'local';
+const defaultFolder = folders.find((f: any) => f.is_default) || folders[0] || null;
 ---
 
 <BaseLayout
@@ -17,6 +19,7 @@ const projectId = 'local';
   config={config}
   projectId={projectId}
   ogImage={config.og_image_url ?? undefined}
+  folders={folders}
   ogType="website"
 >
   <HelpCenterHome
@@ -24,7 +27,11 @@ const projectId = 'local';
     config={config}
     articles={articles}
     categories={categories}
+    folders={folders}
     faqs={faqs}
     projectId={projectId}
-  />
+    initialFolderId={defaultFolder?.id}
+  >
+    <SkeletonLoader slot="fallback" isDark={config.theme_mode === 'dark'} />
+  </HelpCenterHome>
 </BaseLayout>
